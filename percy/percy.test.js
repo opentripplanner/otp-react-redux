@@ -51,18 +51,8 @@ beforeAll(async () => {
       process.stdout
     )
 
-    // Launch mock OTP server
-    execa('yarn', ['percy-combined-mock-server'], {
-      env: { HAR: './percy/mock.har', PORT: '9999' }
-    }).stdout.pipe(process.stdout)
-
-    // Launch mock geocoder server
-    execa('yarn', [
-      'percy-har-express',
-      `percy/geocoder-mock-${OTP_RR_UI_MODE}.har`,
-      '-p',
-      '9977'
-    ]).stdout.pipe(process.stdout)
+    // Launch OTP server
+    execa('yarn', ['percy-otp-server']).stdout.pipe(process.stdout)
 
     // Web security is disabled to allow requests to the mock OTP server
     browser = await puppeteer.launch({
@@ -74,7 +64,7 @@ beforeAll(async () => {
   }
 
   // Give servers time to start up
-  await execa('sleep', ['5'])
+  await execa('sleep', ['18'])
 })
 
 afterAll(async () => {
@@ -91,14 +81,19 @@ jest.setTimeout(600000)
 
 // eslint-disable-next-line complexity
 async function executeTest(page, isMobile, isCallTaker) {
+  // Fix time (for nearby view)
+  await page.evaluate(() => {
+    Date.now = () => {
+      return 1792497600000
+    }
+  })
+
   // Make sure that the main UI (incl. map controls) has loaded.
   await page.waitForSelector('.maplibregl-ctrl-zoom-in')
 
   // Load itinerary from URL
-  // Triggers mock.har graphql query #1 and #2 (bike-only query, twice).
-  // FIXME: Opening a url with non-default mode params triggers the plan query twice.
   await page.goto(
-    `http://localhost:${MOCK_SERVER_PORT}/#/?ui_activeSearch=fg33svlbf&ui_activeItinerary=-1&fromPlace=South%20Prado%20Northeast%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.78946214120528%2C-84.37663414886111&toPlace=1%20Copenhill%20Avenue%20NE%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.767060728439574%2C-84.35749390533111&date=2023-08-09&time=17%3A56&arriveBy=false&modeButtons=bicycle`
+    `http://localhost:${MOCK_SERVER_PORT}/#/?ui_activeSearch=fg33svlbf&ui_activeItinerary=-1&fromPlace=South%20Prado%20Northeast%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.78946214120528%2C-84.37663414886111&toPlace=1%20Copenhill%20Avenue%20NE%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.767060728439574%2C-84.35749390533111&date=2026-10-09&time=17%3A56&arriveBy=false&modeButtons=bicycle`
   )
   // FIXME: Network idle condition seems never met after navigating to above link.
   // await page.waitForNavigation({ waitUntil: 'networkidle2' })
@@ -123,17 +118,16 @@ async function executeTest(page, isMobile, isCallTaker) {
 
     await page.waitForTimeout(200)
     await page.focus('input[type="date"]')
-    // FIXME: Puppeteer only: On Wednesday 08/09/2023, Monday 08/07/2023 was shown as "Last Sunday"!...
-    await page.keyboard.type('08072023') // MMDDYYYY format.
+    await page.keyboard.type('10202026') // MMDDYYYY format.
 
     // Open advanced settings and wait for animation
     await page.click('#open-advanced-settings-button')
     await page.waitForTimeout(500)
 
-    // Check submode selector (this will have no effect on mock query)
+    // Check submode selector (should not trigger OTP query)
     await page.click('#id-query-param-tram')
 
-    // Enable accessible routing (this will have no effect on mock query)
+    // Enable accessible routing (should not trigger OTP query)
     await page.click('#id-query-param-wheelchair')
 
     // Close advanced settings
@@ -163,7 +157,7 @@ async function executeTest(page, isMobile, isCallTaker) {
     await page.hover('.from-form-control')
     await page.focus('.from-form-control')
     // FIXME: Characters are typed very fast, but each stroke still triggers a geocoder call.
-    await page.keyboard.type('Opus Music', { delay: 100 })
+    await page.keyboard.type('908981', { delay: 100 })
     await page.waitForTimeout(2000)
     await page.keyboard.press('ArrowDown')
     await page.waitForTimeout(200)
@@ -172,15 +166,20 @@ async function executeTest(page, isMobile, isCallTaker) {
     // Fill in new destination
     await page.focus('.to-form-control')
     // FIXME: Characters are typed very fast, but each stroke still triggers a geocoder call.
-    await page.keyboard.type('908981', { delay: 100 })
+    await page.keyboard.type('Opus Music store', { delay: 100 })
     await page.waitForTimeout(2000)
+    await page.keyboard.press('ArrowDown')
+    await page.waitForTimeout(200)
+    await page.keyboard.press('ArrowDown')
+    await page.waitForTimeout(200)
+    await page.keyboard.press('ArrowDown')
+    await page.waitForTimeout(200)
     await page.keyboard.press('ArrowDown')
     await page.waitForTimeout(200)
     await page.keyboard.press('Enter')
 
     // On desktop, the last action will trigger a replan.
     // On mobile, we need to click explicitly.
-    // Triggers mock.har graphql query #3 and #4 (transit and walk-alone queries).
     if (isMobile) {
       await page.click('#plan-trip')
     }
@@ -218,7 +217,7 @@ async function executeTest(page, isMobile, isCallTaker) {
     // take screenshot
     await percySnapshotWithWait(page, 'Call Taker With Settings Adjusted')
     await page.goto(
-      `http://localhost:${MOCK_SERVER_PORT}/#/?ui_activeSearch=fg33svlbf&ui_activeItinerary=-1&fromPlace=South%20Prado%20Northeast%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.78946214120528%2C-84.37663414886111&toPlace=1%20Copenhill%20Avenue%20NE%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.767060728439574%2C-84.35749390533111&date=2023-08-09&time=17%3A56&arriveBy=false`
+      `http://localhost:${MOCK_SERVER_PORT}/#/?ui_activeSearch=fg33svlbf&ui_activeItinerary=-1&fromPlace=South%20Prado%20Northeast%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.78946214120528%2C-84.37663414886111&toPlace=1%20Copenhill%20Avenue%20NE%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A33.767060728439574%2C-84.35749390533111&date=2026-10-09&time=17%3A56&arriveBy=false`
     )
 
     // Other steps are identical to desktop, so we end here to not waste screenshots.
@@ -232,7 +231,6 @@ async function executeTest(page, isMobile, isCallTaker) {
   await percySnapshotWithWait(page, 'Metro Itinerary Selected')
 
   // Open Trip Viewer
-  // Triggers mock.har graphql query #5 (trip).
   await page.waitForTimeout(2000)
   const [tripViewerButton] = await page.$x(
     "//button[contains(., 'Trip Viewer')]"
@@ -253,11 +251,17 @@ async function executeTest(page, isMobile, isCallTaker) {
   await percySnapshotWithWait(page, 'Trip Viewer')
 
   // Open nearby viewer from trip viewer
-  // Triggers mock.har graphql query #6, #7, and #8 (stop details, nearest places, nearest stops).
-  await page.click('.percy-stop:first-of-type button:first-of-type')
+  // Use West Lake Station, the second stop on the trip viewer,
+  // less time sensitive content on the departure board.
+  await page.click('.percy-stop:nth-of-type(2) button:first-of-type')
   await page.waitForSelector('.nearby-view')
 
   await percySnapshotWithWait(page, 'Nearby View')
+
+  // Go back to trip viewer, select Holmes station (first stop on trip viewer, no screenshot)
+  await page.goBack()
+  await page.waitForTimeout(2000)
+  await page.click('.percy-stop:first-of-type button:first-of-type')
 
   // Open schedule view
   await page.waitForTimeout(2000)
@@ -267,12 +271,11 @@ async function executeTest(page, isMobile, isCallTaker) {
   // Request a schedule for a specific valid date in the past,
   // so it is different than today and triggers a full render of the schedule.
   await page.focus('input[type="date"]')
-  await page.keyboard.type('08072023') // MMDDYYYY format.
+  await page.keyboard.type('10202026') // MMDDYYYY format.
   await page.waitForTimeout(2000)
   await percySnapshotWithWait(page, 'Schedule Viewer')
 
   // Open route viewer
-  // Triggers mock.har graphql query #9.
   // FIXME: This action also results in a probably unneeded query to index/stops returning a large dataset.
   if (isMobile) {
     await page.click('.app-menu-icon')
@@ -290,22 +293,20 @@ async function executeTest(page, isMobile, isCallTaker) {
   await percySnapshotWithWait(page, 'Route Viewer')
 
   // Open Specific Route
-  // Triggers mock.har graphql query #10 (route details), #11 and #12 (vehicle positions, twice).
-  // FIXME: Investigate why twice.
   try {
-    await page.$x("//span[contains(., 'Marietta Blvd')]")
+    await page.$x("//span[contains(., 'Lowery')]")
   } catch {
     await page.reload({ waitUntil: 'networkidle0' })
   }
-  const [busRouteButton] = await page.$x("//span[contains(., 'Marietta Blvd')]")
+  const [busRouteButton] = await page.$x("//span[contains(., 'Lowery')]")
   await busRouteButton.click()
 
-  await page.waitForTimeout(500)
+  await page.waitForTimeout(2500)
 
-  // click the little pattern arrow
-  // Triggers mock.har graphql query #13 and #14 (vehicle positions, twice again).
-  // FIXME: Investigate why twice.
-  await page.click('#open-route-button-1-')
+  // click the little pattern arrow.
+  await page.click('#open-route-button-1-no-operator')
+
+  await page.waitForTimeout(2500)
 
   // View the other pattern on the selected route.
   await page.click('#headsign-selector-label')
@@ -327,7 +328,6 @@ async function executeTest(page, isMobile, isCallTaker) {
   await percySnapshotWithWait(page, 'Pattern Viewer Showing Route 1')
 
   // Nearby viewer from pattern viewer
-  // Triggers mock.har graphql query #15 (stop info), #16 (nearest amenities), #17 (stops by radius).
   await page.click('ol > li:nth-of-type(1) > button')
   await page.waitForSelector('.nearby-view')
   await page.waitForTimeout(1000)
@@ -371,7 +371,7 @@ async function executeTest(page, isMobile, isCallTaker) {
   if (!isCallTaker) {
     // Go to a URL that will trigger an error message.
     await page.goto(
-      `http://localhost:${MOCK_SERVER_PORT}/#/?ui_activeSearch=fg33svlbf&ui_activeItinerary=-1&fromPlace=TestLocation%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A34.78946214120528%2C-86.37663414886111&toPlace=1%20TestLocation2%20Avenue%20NE%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A35.767060728439574%2C-86.35749390533111&date=2023-08-09&time=17%3A56&arriveBy=false&modeButtons=car_transit`
+      `http://localhost:${MOCK_SERVER_PORT}/#/?ui_activeSearch=fg33svlbf&ui_activeItinerary=-1&fromPlace=TestLocation%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A34.78946214120528%2C-86.37663414886111&toPlace=1%20TestLocation2%20Avenue%20NE%2C%20Atlanta%2C%20GA%2C%20USA%3A%3A35.767060728439574%2C-86.35749390533111&date=2026-10-09&time=17%3A56&arriveBy=false&modeButtons=car_transit`
     )
     await page.waitForTimeout(500)
     await openEditIfNeeded(page, isMobile)

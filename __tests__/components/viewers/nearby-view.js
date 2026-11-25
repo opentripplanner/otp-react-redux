@@ -1,4 +1,6 @@
+import '../../test-utils/mock-text-decoder'
 import '../../test-utils/mock-window-url'
+
 import {
   getMockInitialState,
   mockWithProvider

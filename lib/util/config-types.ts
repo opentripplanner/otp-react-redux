@@ -15,6 +15,8 @@ import {
 } from '@opentripplanner/types'
 import { ControlPosition } from 'react-map-gl/maplibre'
 import { GeocoderConfig as GeocoderConfigOtpUI } from '@opentripplanner/geocoder'
+import { SortedFonts } from '@opentripplanner/transitive-overlay/lib/util'
+import { StreetImageryProvider } from '@opentripplanner/core-utils/lib/streetImagery'
 
 import { NearbyFilterKey } from './state-types'
 
@@ -67,7 +69,9 @@ interface ApiKeyConfig {
 }
 
 export type BugsnagConfig = ApiKeyConfig
-export type MapillaryConfig = ApiKeyConfig
+export type MapillaryConfig = ApiKeyConfig & {
+  provider: StreetImageryProvider
+}
 export type NearbyFilterConfig = {
   cardType: NearbyFilterKey
   default?: boolean
@@ -78,6 +82,7 @@ export type NearbyViewConfig = {
   alwaysShowLongName?: boolean
   filters?: Array<NearbyFilterConfig>
   hideEmptyStops?: boolean
+  omitCanceledTrips?: boolean
   radius?: number
   showShadowDotOnMapDrag?: boolean
   useArrivalTime?: boolean
@@ -232,6 +237,7 @@ export type SupportedOverlays =
 
 export interface TransitiveConfig {
   disableFlexArc?: boolean
+  fontOverride?: SortedFonts
   labeledModes?: string[]
   styles?: {
     labels: Record<string, unknown>
@@ -303,6 +309,7 @@ export interface ItineraryConfig {
   onlyShowCountdownForRealtime?: boolean
   previewOverlay?: boolean
   renderRouteNamesInBlocks?: boolean
+  shiftPlanTime?: number
   showAllWalkLegs?: boolean
   showApproximatePrefixAccessLegs?: boolean
   showFirstResultByDefault?: boolean

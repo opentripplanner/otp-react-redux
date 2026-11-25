@@ -260,11 +260,16 @@ modes:
       key: bicycle
       label: Bike
       modes:
+        # bicycle only
         - mode: BICYCLE
           input:
             direct: [BICYCLE]
             directOnly: true
+        # bicycle + transit
         - mode: BICYCLE
+          # id of the button/check box that has to be selected
+          # for this mode combination to be used.
+          requiredModeButtonKey: transit
           input:
             transit:
               access: [BICYCLE]
@@ -466,6 +471,8 @@ itinerary:
   #   - 'DEPARTURETIME'
   # In the batch itinerary UI, this setting will always show both departure/arrival times
   alwaysShowBothTimes: false
+  # minutes. If this is set to a non-zero value, the plan time will be shifted by this amount when the user clicks the "Next/Previous" button. This is useful for call takers who want to plan trips in the future.
+  shiftPlanTime: 0
 advancedSettingsPanel:
   # Show button in advanced panel that allows users to save and return
   saveAndReturnButton: true
@@ -715,8 +722,12 @@ disableSingleItineraryDays: false
 
 # API key to make Mapillary API calls. These are used to show street imagery.
 # Mapillary calls these "Client Tokens". They can be created at https://www.mapillary.com/dashboard/developers
+
+# If using Google as a provider, no API key is required
 # mapillary:
 #   key: <Mapillary Key>
+#   provider: GOOGLE | MAPILLARY (default) -- defined in core-utils
+#   
 
 ### Setting to enable touch-friendly behavior
 ### e.g. on touch-screen kiosks that run a desktop OS.
