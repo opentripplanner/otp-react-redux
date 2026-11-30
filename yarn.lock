@@ -2196,6 +2196,11 @@
   resolved "https://registry.yarnpkg.com/@mapbox/point-geometry/-/point-geometry-0.1.0.tgz#8a83f9335c7860effa2eeeca254332aa0aeed8f2"
   integrity sha512-6j56HdLTwWGO0fJPlrZtdU/B13q8Uwmo18Ck2GnGgN9PCFyKTZ3UbXeEdRFh18i9XQ92eH2VdtpJHpBD3aripQ==
 
+"@mapbox/point-geometry@^1.1.0", "@mapbox/point-geometry@~1.1.0":
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@mapbox/point-geometry/-/point-geometry-1.1.0.tgz#3328fb54b3a1273bc619bf0a6baad8de37181749"
+  integrity sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==
+
 "@mapbox/polyline@^1.1.1":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@mapbox/polyline/-/polyline-1.2.0.tgz#11f7481968a83bd9dde36273a50b8037af24a86b"
@@ -2208,10 +2213,20 @@
   resolved "https://registry.yarnpkg.com/@mapbox/tiny-sdf/-/tiny-sdf-2.0.6.tgz#9a1d33e5018093e88f6a4df2343e886056287282"
   integrity sha512-qMqa27TLw+ZQz5Jk+RcwZGH7BQf5G/TrutJhspsca/3SHwmgKQ1iq+d3Jxz5oysPVYTGP6aXxCo5Lk9Er6YBAA==
 
+"@mapbox/tiny-sdf@^2.1.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@mapbox/tiny-sdf/-/tiny-sdf-2.3.0.tgz#d924ab814606bb2882ca18f320e139dbf3a7d33f"
+  integrity sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==
+
 "@mapbox/unitbezier@^0.0.1":
   version "0.0.1"
   resolved "https://registry.yarnpkg.com/@mapbox/unitbezier/-/unitbezier-0.0.1.tgz#d32deb66c7177e9e9dfc3bbd697083e2e657ff01"
   integrity sha512-nMkuDXFv60aBr9soUG5q+GvZYL+2KZHVvsqFCzqnkGEf46U2fvmytHaEVc1/YZbiLn8X+eR3QzX1+dwDO1lxlw==
+
+"@mapbox/unitbezier@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@mapbox/unitbezier/-/unitbezier-1.0.0.tgz#54319aff6c467bb1b909e04895c08cdb966bfbff"
+  integrity sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==
 
 "@mapbox/vector-tile@^1.3.1":
   version "1.3.1"
@@ -2220,10 +2235,26 @@
   dependencies:
     "@mapbox/point-geometry" "~0.1.0"
 
+"@mapbox/vector-tile@^2.0.4":
+  version "2.0.5"
+  resolved "https://registry.yarnpkg.com/@mapbox/vector-tile/-/vector-tile-2.0.5.tgz#d00d894c9ad9350068a4e697e114c47d67072b54"
+  integrity sha512-pXj8m7KTsqZt+1jsE0xIpGvqTSbblfkuEJL/NJmNePMtEwxO8V3XMDo9WMSfDeqHvCtBI9Lmt4mGcGR10zecmw==
+  dependencies:
+    "@mapbox/point-geometry" "~1.1.0"
+    "@types/geojson" "^7946.0.16"
+    pbf "^4.0.2"
+
 "@mapbox/whoots-js@^3.1.0":
   version "3.1.0"
   resolved "https://registry.yarnpkg.com/@mapbox/whoots-js/-/whoots-js-3.1.0.tgz#497c67a1cef50d1a2459ba60f315e448d2ad87fe"
   integrity sha512-Es6WcD0nO5l+2BOQS4uLfNPYQaNDfbot3X1XUoloz+x0mPDS3eeORZJl06HXjwBG1fOGwCRnzK88LMdxKRrd6Q==
+
+"@maplibre/geojson-vt@^6.1.0":
+  version "6.3.3"
+  resolved "https://registry.yarnpkg.com/@maplibre/geojson-vt/-/geojson-vt-6.3.3.tgz#6a3e567d1ee33674b8771be8d33fa32876919bc3"
+  integrity sha512-sfftN4326foT7uex0aN0jqr+vq/lfgeTfASOd+kvdUd0uMMIgXZDPdntCazKFKKcxPH002NPCy4j396peanWCg==
+  dependencies:
+    kdbush "^4.1.0"
 
 "@maplibre/maplibre-gl-style-spec@^19.2.1":
   version "19.3.3"
@@ -2249,6 +2280,34 @@
     quickselect "^3.0.0"
     rw "^1.3.3"
     tinyqueue "^3.0.0"
+
+"@maplibre/maplibre-gl-style-spec@^24.8.1":
+  version "24.10.0"
+  resolved "https://registry.yarnpkg.com/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-24.10.0.tgz#ec1de19a468024749f0618d31bc9c7ff0641400e"
+  integrity sha512-lichxSiagMEBBrqHF0trtMQH9RKh+9jUlIJl0qW0QHvt2H/tbvUWdE+ZzI2Jd0/pT7j/iavLonlPu7EQ/ixTOw==
+  dependencies:
+    "@mapbox/jsonlint-lines-primitives" "~2.0.2"
+    "@mapbox/unitbezier" "^1.0.0"
+    json-stringify-pretty-compact "^4.0.0"
+    minimist "^1.2.8"
+    quickselect "^3.0.0"
+    tinyqueue "^3.0.0"
+
+"@maplibre/mlt@^1.1.8":
+  version "1.4.0"
+  resolved "https://registry.yarnpkg.com/@maplibre/mlt/-/mlt-1.4.0.tgz#555a3e9d12c0940c17f59450bffe860b79e9cd8c"
+  integrity sha512-kDjapA8mGAkSAAZr+ZF875w38PdJg7xS79oEADD7S/QdXELmd4hNHgZR/o5WRkWLBgWjKHJdHj/yRyYmU9Inbg==
+  dependencies:
+    "@mapbox/point-geometry" "^1.1.0"
+
+"@maplibre/vt-pbf@^4.3.0":
+  version "4.3.3"
+  resolved "https://registry.yarnpkg.com/@maplibre/vt-pbf/-/vt-pbf-4.3.3.tgz#141f7cef627284eb1c953d872dfeac7a27f3484e"
+  integrity sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==
+  dependencies:
+    "@mapbox/point-geometry" "^1.1.0"
+    "@types/geojson" "^7946.0.16"
+    pbf "^5.1.2"
 
 "@modyfi/vite-plugin-yaml@^1.1.1":
   version "1.1.1"
@@ -2541,7 +2600,16 @@
   dependencies:
     "@octokit/openapi-types" "^10.0.0"
 
-"@opentripplanner/base-map@7.2.0", "@opentripplanner/base-map@^7.0.1", "@opentripplanner/base-map@^7.1.0", "@opentripplanner/base-map@^7.2.0":
+"@opentripplanner/base-map@7.2.1":
+  version "7.2.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/base-map/-/base-map-7.2.1.tgz#1eafa2926019be736e554fa93d63378cfb6e1438"
+  integrity sha512-FPrWH7HslRfqQu+JZ14rdpgCVXyfPmfWNWYaoD21dQyE659u/Deyu5Erwmt851HZmKoA2ZTVFgE54zOTca2eMA==
+  dependencies:
+    "@opentripplanner/building-blocks" "^3.2.0"
+    maplibre-gl "^5.16.0"
+    react-map-gl "^8.0.4"
+
+"@opentripplanner/base-map@^7.0.1", "@opentripplanner/base-map@^7.1.0", "@opentripplanner/base-map@^7.2.0":
   version "7.2.0"
   resolved "https://registry.yarnpkg.com/@opentripplanner/base-map/-/base-map-7.2.0.tgz#cb4252c48185b69fbfac0593ac2a88648204cb83"
   integrity sha512-Bj2dSTepXsqIz+GmfGRFyTE3aloe+JY4Gcf/cAXzBOnK4ACCgCFbT0T4DS7yX6gBQCJOvxLdnf4l8hUCHAahsg==
@@ -2557,10 +2625,10 @@
   dependencies:
     "@styled-icons/bootstrap" "^10.47.0"
 
-"@opentripplanner/core-utils@16.3.0", "@opentripplanner/core-utils@^16.3.0":
-  version "16.3.0"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-16.3.0.tgz#0119ce5152900f103301207549586502b2a66b6d"
-  integrity sha512-RVfo2MrrWV0SsNLtvY9za0ql9lriHUoli8Jgzn9UjWpD3eQLbVHZyhSp+YoKZT2njxZyb6e1eOi1LuoE8nJUqQ==
+"@opentripplanner/core-utils@16.3.1", "@opentripplanner/core-utils@^16.3.1":
+  version "16.3.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-16.3.1.tgz#2caa436933531ddfe7c2444a52115ccacf0e0208"
+  integrity sha512-fZ8lHKW77Iv3oUFeokzKb5bSYg3irUoKDmtgvq1uJ9det08suu+NHIGT/NnUcewOg1CckTkOf48f4lBoq04dvQ==
   dependencies:
     "@conveyal/lonlat" "^1.4.1"
     "@mapbox/polyline" "^1.1.1"
@@ -2582,6 +2650,23 @@
     "@conveyal/lonlat" "^1.4.1"
     "@mapbox/polyline" "^1.1.1"
     "@opentripplanner/geocoder" "^3.1.3"
+    "@styled-icons/foundation" "^10.34.0"
+    "@turf/along" "^7.3.1"
+    chroma-js "^3.2.0"
+    date-fns "^3.6.0"
+    date-fns-tz "^3.2.0"
+    graphql "^16.6.0"
+    lodash.clonedeep "^4.5.0"
+    qs "^6.9.1"
+
+"@opentripplanner/core-utils@^16.3.0":
+  version "16.3.0"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-16.3.0.tgz#0119ce5152900f103301207549586502b2a66b6d"
+  integrity sha512-RVfo2MrrWV0SsNLtvY9za0ql9lriHUoli8Jgzn9UjWpD3eQLbVHZyhSp+YoKZT2njxZyb6e1eOi1LuoE8nJUqQ==
+  dependencies:
+    "@conveyal/lonlat" "^1.4.1"
+    "@mapbox/polyline" "^1.1.1"
+    "@opentripplanner/geocoder" "^3.1.5"
     "@styled-icons/foundation" "^10.34.0"
     "@turf/along" "^7.3.1"
     chroma-js "^3.2.0"
@@ -2636,7 +2721,7 @@
     "@opentripplanner/core-utils" "^16.0.3"
     prop-types "^15.7.2"
 
-"@opentripplanner/itinerary-body@9.11.0":
+"@opentripplanner/itinerary-body@9.11.0", "@opentripplanner/itinerary-body@^9.11.0":
   version "9.11.0"
   resolved "https://registry.yarnpkg.com/@opentripplanner/itinerary-body/-/itinerary-body-9.11.0.tgz#206225ae350b4091ca7a382ad8ae2bcc43377165"
   integrity sha512-8P9+prXMEPOxE6HwRjzmFn1hK7QE7Ss0DeYwBi1NIJjmGx3B66dYZ1tcRmEzehV8DXsQ9qy+TT+Za6GYRJv2Dg==
@@ -2796,15 +2881,15 @@
     flat "^5.0.2"
     lodash.memoize "^4.1.2"
 
-"@opentripplanner/transitive-overlay@7.4.0":
-  version "7.4.0"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/transitive-overlay/-/transitive-overlay-7.4.0.tgz#e590460c9dc2332e15dbb3f8a1d5a31236a5acd2"
-  integrity sha512-pHOSLlCIoWZbNomknlWYQKCkMc6ddwuhAcr5Jo/YkfLCYexwc4t+D3j6Nb+PMVerOtvDkgTmZlr4sMFOW9f9xQ==
+"@opentripplanner/transitive-overlay@8.0.0":
+  version "8.0.0"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/transitive-overlay/-/transitive-overlay-8.0.0.tgz#974d77f8fb8a01d2752dfc06cf9d3086c27a150a"
+  integrity sha512-2EZIpj2NsOsIRQVbaIBZlWvWDlKcDYG9X3uK3Ul5Q3xYru/GqS1+96giHa5ut68yvOvhfSc5x6ZvuzUL4SAiRg==
   dependencies:
     "@mapbox/polyline" "^1.1.1"
     "@opentripplanner/building-blocks" "^3.2.0"
-    "@opentripplanner/core-utils" "^16.2.0"
-    "@opentripplanner/itinerary-body" "^9.9.0"
+    "@opentripplanner/core-utils" "^16.3.1"
+    "@opentripplanner/itinerary-body" "^9.11.0"
     "@turf/bbox" "^7.3.5"
     "@turf/bearing" "^7.3.5"
     "@turf/destination" "^7.3.5"
@@ -2814,12 +2899,12 @@
     "@turf/midpoint" "^7.3.5"
     lodash.isequal "^4.5.0"
 
-"@opentripplanner/trip-details@^9.2.0":
-  version "9.2.0"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/trip-details/-/trip-details-9.2.0.tgz#3723917a52e1a8e0d681287bb7d7692a25924012"
-  integrity sha512-NebmS7VVgPCHRejGtgLdaZ8D9GjmfGdWwGblbWcvNwl0vOIATQwRJYl0vIBiEMa+yfc2z25I6zMZ5X2GZb8aCg==
+"@opentripplanner/trip-details@^9.2.1":
+  version "9.2.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/trip-details/-/trip-details-9.2.1.tgz#a107968c9eb6f1764de2091544e77cace8bb66e0"
+  integrity sha512-OlSJjBS465ghYArUDH8VUuf177CHDz+wTz1UanapoZTzMrLvTqu72aGaGjqNV9RT4Iqnk01Da+s5RneLZ4ndMg==
   dependencies:
-    "@opentripplanner/core-utils" "^16.2.0"
+    "@opentripplanner/core-utils" "^16.3.0"
     "@styled-icons/boxicons-regular" "^10.47.0"
     "@styled-icons/fa-solid" "^10.34.0"
     flat "^5.0.2"
@@ -2852,10 +2937,10 @@
     "@mapbox/polyline" "^1.1.1"
     "@opentripplanner/core-utils" "^16.0.3"
 
-"@opentripplanner/types@8.7.0":
-  version "8.7.0"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/types/-/types-8.7.0.tgz#6abaa7c8a7f3ae0b70913a25d23e5cd716829804"
-  integrity sha512-FWjI5iyO0NJVuV61oLMYIfKRLYf9fQ306Gs7O7YaEBriPEYek/DYiS27nvubZ+S1Xra3dP1CCljNoFd8n2CU2w==
+"@opentripplanner/types@8.7.1":
+  version "8.7.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/types/-/types-8.7.1.tgz#a5db110c2a4a41c700a2bc3043d7fa562e237066"
+  integrity sha512-pPhBtfcFn7ne1nJoMM6537HGMDLD2HQ4r88Vc92w/zJ5FdSruNKIQTivraC/ghPae1sI3o4ZNzFhfYhmP5YA8Q==
   dependencies:
     "@types/geojson" "^7946.0.16"
 
@@ -6604,6 +6689,11 @@ earcut@^3.0.1:
   resolved "https://registry.yarnpkg.com/earcut/-/earcut-3.0.1.tgz#f60b3f671c5657cca9d3e131c5527c5dde00ef38"
   integrity sha512-0l1/0gOjESMeQyYaK5IDiPNvFeu93Z/cO0TjZh9eZ1vyCtZnA7KMZ8rQggpsJHIbGSdrqYq9OhuveadOVHCshw==
 
+earcut@^3.0.2:
+  version "3.2.4"
+  resolved "https://registry.yarnpkg.com/earcut/-/earcut-3.2.4.tgz#a030635fbb9a639984ce0e319b0f16e17e6e15ad"
+  integrity sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==
+
 eastasianwidth@^0.2.0:
   version "0.2.0"
   resolved "https://registry.yarnpkg.com/eastasianwidth/-/eastasianwidth-0.2.0.tgz#696ce2ec0aa0e6ea93a397ffcf24aa7840c827cb"
@@ -8038,6 +8128,11 @@ gl-matrix@^3.4.3:
   version "3.4.3"
   resolved "https://registry.yarnpkg.com/gl-matrix/-/gl-matrix-3.4.3.tgz#fc1191e8320009fd4d20e9339595c6041ddc22c9"
   integrity sha512-wcCp8vu8FT22BnvKVPjXa/ICBWRq/zjFfdofZy1WSpQZpphblv12/bOQLBC1rMM7SGOFS9ltVmKOHil5+Ml7gA==
+
+gl-matrix@^3.4.4:
+  version "3.4.4"
+  resolved "https://registry.yarnpkg.com/gl-matrix/-/gl-matrix-3.4.4.tgz#7789ee4982f62c7a7af447ee488f3bd6b0c77003"
+  integrity sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==
 
 glob-parent@^5.1.2:
   version "5.1.2"
@@ -10224,6 +10319,11 @@ kdbush@^4.0.2:
   resolved "https://registry.yarnpkg.com/kdbush/-/kdbush-4.0.2.tgz#2f7b7246328b4657dd122b6c7f025fbc2c868e39"
   integrity sha512-WbCVYJ27Sz8zi9Q7Q0xHC+05iwkm3Znipc2XTlrnJbsHMYktW4hPhXUE8Ys1engBrvffoSCqbil1JQAa7clRpA==
 
+kdbush@^4.1.0:
+  version "4.1.0"
+  resolved "https://registry.yarnpkg.com/kdbush/-/kdbush-4.1.0.tgz#d504bc0447a59be4fb75533a5c25e316b3ed8859"
+  integrity sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ==
+
 keycode@^2.2.0:
   version "2.2.0"
   resolved "https://registry.yarnpkg.com/keycode/-/keycode-2.2.0.tgz#3d0af56dc7b8b8e5cba8d0a97f107204eec22b04"
@@ -10734,6 +10834,31 @@ map-obj@^4.0.0:
   version "4.3.0"
   resolved "https://registry.yarnpkg.com/map-obj/-/map-obj-4.3.0.tgz#9304f906e93faae70880da102a9f1df0ea8bb05a"
   integrity sha512-hdN1wVrZbb29eBGiGjJbeP8JbKjq1urkHJ/LIP/NY48MZ1QVXUsQBV1G1zvYFHn1XE06cwjBsOI2K3Ulnj1YXQ==
+
+maplibre-gl@^5.16.0:
+  version "5.24.1"
+  resolved "https://registry.yarnpkg.com/maplibre-gl/-/maplibre-gl-5.24.1.tgz#e2cd747b3703d84e2221b8dac979f20cec0d0f49"
+  integrity sha512-HyiYBwtsbk3L1n1EPLJHWqdoyMiF80n7tEYXFZyu2m1TjvaNx6KMLiFeDdmszt1/mq2zvsR1TJuX/NMu5BonXQ==
+  dependencies:
+    "@mapbox/jsonlint-lines-primitives" "^2.0.2"
+    "@mapbox/point-geometry" "^1.1.0"
+    "@mapbox/tiny-sdf" "^2.1.0"
+    "@mapbox/unitbezier" "^0.0.1"
+    "@mapbox/vector-tile" "^2.0.4"
+    "@mapbox/whoots-js" "^3.1.0"
+    "@maplibre/geojson-vt" "^6.1.0"
+    "@maplibre/maplibre-gl-style-spec" "^24.8.1"
+    "@maplibre/mlt" "^1.1.8"
+    "@maplibre/vt-pbf" "^4.3.0"
+    "@types/geojson" "^7946.0.16"
+    earcut "^3.0.2"
+    gl-matrix "^3.4.4"
+    kdbush "^4.0.2"
+    murmurhash-js "^1.0.0"
+    pbf "^4.0.1"
+    potpack "^2.1.0"
+    quickselect "^3.0.0"
+    tinyqueue "^3.0.0"
 
 maplibre-gl@^5.6.1:
   version "5.6.1"
@@ -11978,6 +12103,20 @@ pbf@^3.2.1, pbf@^3.3.0:
     ieee754 "^1.1.12"
     resolve-protobuf-schema "^2.1.0"
 
+pbf@^4.0.1, pbf@^4.0.2:
+  version "4.0.2"
+  resolved "https://registry.yarnpkg.com/pbf/-/pbf-4.0.2.tgz#70f71a5c4df774438c1db482630146decb03e2d9"
+  integrity sha512-J0ajxARhZfpUEebxYs1vhMGMuLSXtBe1e+fFPDrf2uA2hgo+UshKfNUWOz92HJNz6/NFEXseQPddnHkTreWRqg==
+  dependencies:
+    resolve-protobuf-schema "^2.1.0"
+
+pbf@^5.1.2:
+  version "5.2.1"
+  resolved "https://registry.yarnpkg.com/pbf/-/pbf-5.2.1.tgz#29d0dad93e5c59ff1bbc4146c3eefa7b8330b37c"
+  integrity sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ==
+  dependencies:
+    protocol-buffers-schema "^3.6.1"
+
 pbkdf2@^3.1.2:
   version "3.1.3"
   resolved "https://registry.yarnpkg.com/pbkdf2/-/pbkdf2-3.1.3.tgz#8be674d591d65658113424592a95d1517318dd4b"
@@ -12111,6 +12250,11 @@ potpack@^2.0.0:
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/potpack/-/potpack-2.0.0.tgz#61f4dd2dc4b3d5e996e3698c0ec9426d0e169104"
   integrity sha512-Q+/tYsFU9r7xoOJ+y/ZTtdVQwTWfzjbiXBDMM/JKUux3+QPP02iUuIoeBQ+Ot6oEDlC+/PGjB/5A3K7KKb7hcw==
+
+potpack@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/potpack/-/potpack-2.1.0.tgz#fe548e2f9061e9937f17191c1ab6dd98ca30e02f"
+  integrity sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==
 
 prelude-ls@^1.2.1:
   version "1.2.1"
@@ -12272,7 +12416,7 @@ property-expr@^2.0.2:
   resolved "https://registry.yarnpkg.com/property-expr/-/property-expr-2.0.4.tgz#37b925478e58965031bb612ec5b3260f8241e910"
   integrity sha512-sFPkHQjVKheDNnPvotjQmm3KD3uk1fWKUN7CrpdbwmUx3CrG3QiM8QpTSimvig5vTXmTvjz7+TDvXOI9+4rkcg==
 
-protocol-buffers-schema@^3.3.1:
+protocol-buffers-schema@^3.3.1, protocol-buffers-schema@^3.6.1:
   version "3.6.1"
   resolved "https://registry.yarnpkg.com/protocol-buffers-schema/-/protocol-buffers-schema-3.6.1.tgz#fd9a58a5c4e96385b964808f3ddd58f9ef18c3c8"
   integrity sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==
