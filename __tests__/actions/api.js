@@ -2,6 +2,7 @@
 
 import nock from 'nock'
 
+import '../test-utils/mock-text-decoder'
 import '../test-utils/mock-window-url'
 import * as api from '../../lib/actions/api'
 
