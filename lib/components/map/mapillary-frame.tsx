@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react'
 import { MapillaryConfig } from '../../util/config-types'
 import { StyledIconWrapper } from '../util/styledIcon'
 
-const { mapillary } = core
+const { streetImagery } = core
 
 const MapillaryFrame = ({
   id,
@@ -45,7 +45,7 @@ const MapillaryFrame = ({
       </div>
       <iframe
         frameBorder="0"
-        src={mapillary.generateUrlForProvider[
+        src={streetImagery.generateUrlForProvider[
           mapillaryConfig?.provider || 'MAPILLARY'
         ](id)}
         style={{
