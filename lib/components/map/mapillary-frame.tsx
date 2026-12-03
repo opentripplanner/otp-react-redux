@@ -10,6 +10,9 @@ import { StyledIconWrapper } from '../util/styledIcon'
 
 const { streetImagery } = core
 
+// TODO: Migrate to StreetImagery generic name? Perhaps once there is
+// another provider with the same level of support as Mapillary (Google provider
+// does not have strong support)
 const MapillaryFrame = ({
   id,
   mapillaryConfig,
