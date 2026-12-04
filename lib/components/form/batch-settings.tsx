@@ -148,7 +148,6 @@ function BatchSettings({
       </AnimateHeight>
 
       <ModeSelectorContainer>
-        {/* @ts-expect-error TODO: remove unused onSettingsUpdate from MetroModeSelector */}
         <MetroModeSelector
           accentColor={baseColor}
           activeHoverColor={accentColor.toHexString()}
