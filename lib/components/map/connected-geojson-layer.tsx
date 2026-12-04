@@ -11,12 +11,13 @@ import * as mapActions from '../../actions/map'
 import { SetLocationHandler } from '../util/types'
 
 type Props = {
-  minPolygonZoom?: number
+  minZoom?: number
   setLocation: SetLocationHandler
   url: string
 }
 const GeoJSONOverlay = (props: Props) => {
-  const { minPolygonZoom = 14, setLocation, url } = props
+  // TODO: Add minZoom support to MarkerWithPop layers
+  const { minZoom = 14, setLocation, url } = props
 
   const [locations, setLocations] = useState([])
   useEffect(() => {
@@ -44,7 +45,7 @@ const GeoJSONOverlay = (props: Props) => {
               >
                 <Layer
                   id={properties.name}
-                  minzoom={minPolygonZoom}
+                  minzoom={minZoom}
                   paint={{
                     'fill-color': properties.color ?? 'blue',
                     'fill-opacity': properties.opacity ?? 0.5,
