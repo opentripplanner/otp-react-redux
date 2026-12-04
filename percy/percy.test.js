@@ -304,7 +304,7 @@ async function executeTest(page, isMobile, isCallTaker) {
   await page.waitForTimeout(2500)
 
   // click the little pattern arrow.
-  await page.click('#open-route-button-1-MARTA')
+  await page.click('#open-route-button-1-no-operator')
 
   await page.waitForTimeout(2500)
 
