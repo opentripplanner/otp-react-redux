@@ -11,11 +11,12 @@ import * as mapActions from '../../actions/map'
 import { SetLocationHandler } from '../util/types'
 
 type Props = {
+  minPolygonZoom?: number
   setLocation: SetLocationHandler
   url: string
 }
 const GeoJSONOverlay = (props: Props) => {
-  const { setLocation, url } = props
+  const { minPolygonZoom = 14, setLocation, url } = props
 
   const [locations, setLocations] = useState([])
   useEffect(() => {
@@ -43,6 +44,7 @@ const GeoJSONOverlay = (props: Props) => {
               >
                 <Layer
                   id={properties.name}
+                  minzoom={minPolygonZoom}
                   paint={{
                     'fill-color': properties.color ?? 'blue',
                     'fill-opacity': properties.opacity ?? 0.5,
