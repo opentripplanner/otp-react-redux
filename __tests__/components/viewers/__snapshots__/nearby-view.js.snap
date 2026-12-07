@@ -12424,6 +12424,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -13396,6 +13397,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -14273,6 +14275,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -19243,6 +19246,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -20038,6 +20042,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -20588,6 +20593,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -29694,6 +29700,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -30679,6 +30686,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -31586,6 +31594,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -32381,6 +32390,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -39148,6 +39158,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -40090,6 +40101,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -40885,6 +40897,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -47803,6 +47816,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -55632,6 +55646,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -56479,6 +56494,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -57356,6 +57372,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -58268,6 +58285,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -59115,6 +59133,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -59936,6 +59955,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -67404,6 +67424,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -68376,6 +68397,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -69253,6 +69275,7 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
+                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
