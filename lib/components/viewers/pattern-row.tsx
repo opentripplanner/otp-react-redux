@@ -77,6 +77,7 @@ const PatternRow = ({
             />
           </span>
           <span
+            className="percy-shrink"
             style={{ wordBreak: 'break-word' }}
             title={pattern.headsign || undefined}
           >
