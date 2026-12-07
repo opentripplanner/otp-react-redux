@@ -71,6 +71,52 @@ type Props = {
   showLegDurations?: boolean
 }
 
+const RouteSummary = ({
+  enableDot,
+  LegIcon,
+  routeLegs,
+  showLegDurations
+}: {
+  LegIcon: any
+  enableDot?: boolean
+  routeLegs: Leg[]
+  showLegDurations?: boolean
+}) => (
+  <Routes className="routes-container" enableDot={enableDot}>
+    {routeLegs.map((leg: Leg, index: number, filteredLegs: Leg[]) => {
+      let previousLegMode
+      let previousLegNeedsReservation
+
+      if (index > 0) {
+        const prevLeg = filteredLegs[index - 1]
+        previousLegMode = prevLeg.mode
+        previousLegNeedsReservation =
+          coreUtils.itinerary.isReservationRequired(prevLeg)
+      }
+
+      const needsReservation = coreUtils.itinerary.isReservationRequired(leg)
+      return (
+        <RouteBlock
+          footer={
+            showLegDurations && <FormattedDuration duration={leg.duration} />
+          }
+          hideLongName
+          key={index}
+          leg={leg}
+          LegIcon={LegIcon}
+          modeIconDecoration={needsReservation && <FlexDecoration />}
+          previousLegMode={
+            needsReservation === previousLegNeedsReservation
+              ? previousLegMode
+              : undefined
+          }
+          showDivider={enableDot}
+        />
+      )
+    })}
+  </Routes>
+)
+
 const MetroItineraryRoutes = ({
   enableDot,
   expanded,
@@ -80,11 +126,13 @@ const MetroItineraryRoutes = ({
 }: Props): JSX.Element => {
   const intl = useIntl()
   // @ts-expect-error No type on ComponentContext
-  const { LegIcon } = useContext(ComponentContext)
+  const { CustomRouteSummary, LegIcon } = useContext(ComponentContext)
   const routeLegs = itinerary.legs
     .filter(showAllWalkLegs ? () => true : removeInsignificantWalkLegs)
     .filter((leg) => !leg.interlineWithPreviousLeg)
   const transitRoutes = getItineraryRoutes(itinerary, intl)
+
+  const ItineraryRouteSummary = CustomRouteSummary || RouteSummary
 
   return (
     <>
@@ -107,42 +155,15 @@ const MetroItineraryRoutes = ({
           />
         )}
       </InvisibleHeader>
-      <Routes aria-hidden className="routes-container" enableDot={enableDot}>
-        {routeLegs.map((leg: Leg, index: number, filteredLegs: Leg[]) => {
-          let previousLegMode
-          let previousLegNeedsReservation
-
-          if (index > 0) {
-            const prevLeg = filteredLegs[index - 1]
-            previousLegMode = prevLeg.mode
-            previousLegNeedsReservation =
-              coreUtils.itinerary.isReservationRequired(prevLeg)
-          }
-
-          const needsReservation =
-            coreUtils.itinerary.isReservationRequired(leg)
-          return (
-            <RouteBlock
-              footer={
-                showLegDurations && (
-                  <FormattedDuration duration={leg.duration} />
-                )
-              }
-              hideLongName
-              key={index}
-              leg={leg}
-              LegIcon={LegIcon}
-              modeIconDecoration={needsReservation && <FlexDecoration />}
-              previousLegMode={
-                needsReservation === previousLegNeedsReservation
-                  ? previousLegMode
-                  : undefined
-              }
-              showDivider={enableDot}
-            />
-          )
-        })}
-      </Routes>
+      <div aria-hidden>
+        <ItineraryRouteSummary
+          enableDot={enableDot}
+          LegIcon={LegIcon}
+          RouteBlock={RouteBlock}
+          routeLegs={routeLegs}
+          showLegDurations={showLegDurations}
+        />
+      </div>
     </>
   )
 }
