@@ -2,15 +2,24 @@ import { Button } from 'react-bootstrap'
 import { Spinner } from '@styled-icons/fa-solid/Spinner'
 import { Times } from '@styled-icons/fa-solid/Times'
 import { useIntl } from 'react-intl'
+import core from '@opentripplanner/core-utils'
 import React, { useEffect, useState } from 'react'
 
+import { MapillaryConfig } from '../../util/config-types'
 import { StyledIconWrapper } from '../util/styledIcon'
 
+const { streetImagery } = core
+
+// TODO: Migrate to StreetImagery generic name? Perhaps once there is
+// another provider with the same level of support as Mapillary (Google provider
+// does not have strong support)
 const MapillaryFrame = ({
   id,
+  mapillaryConfig,
   onClose
 }: {
   id: string
+  mapillaryConfig: MapillaryConfig
   onClose?: () => void
 }): React.ReactElement => {
   const intl = useIntl()
@@ -39,7 +48,9 @@ const MapillaryFrame = ({
       </div>
       <iframe
         frameBorder="0"
-        src={`https://www.mapillary.com/embed?image_key=${id}&style=photo`}
+        src={streetImagery.generateUrlForProvider[
+          mapillaryConfig?.provider || 'MAPILLARY'
+        ](id)}
         style={{
           display: fakeLoad ? 'none' : 'block',
           height: '100%',
