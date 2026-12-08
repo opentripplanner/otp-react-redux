@@ -12424,7 +12424,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -12445,10 +12444,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -13397,7 +13396,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -13418,10 +13416,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -14275,7 +14273,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -14296,10 +14293,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -19246,7 +19243,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -19267,10 +19263,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -20042,7 +20038,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -20063,10 +20058,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -20593,7 +20588,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -20614,10 +20608,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -29700,7 +29694,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -29721,10 +29714,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -30686,7 +30679,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -30707,10 +30699,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -31594,7 +31586,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -31615,10 +31606,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -32390,7 +32381,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -32411,10 +32401,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -39158,7 +39148,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -39179,10 +39168,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -40101,7 +40090,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -40122,10 +40110,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -40897,7 +40885,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -40918,10 +40905,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -47816,7 +47803,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -47837,10 +47823,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -55646,7 +55632,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -55667,10 +55652,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -56494,7 +56479,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -56515,10 +56499,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -57372,7 +57356,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -57393,10 +57376,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -58285,7 +58268,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -58306,10 +58288,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -59133,7 +59115,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -59154,10 +59135,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -59955,7 +59936,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -59976,10 +59956,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -67424,7 +67404,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -67445,10 +67424,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -68397,7 +68376,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -68418,10 +68396,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -69275,7 +69253,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                               </DefaultRouteRenderer>
                                             </span>
                                             <span
-                                              className="percy-shrink"
                                               style={
                                                 {
                                                   "wordBreak": "break-word",
@@ -69296,10 +69273,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
