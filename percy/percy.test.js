@@ -261,8 +261,8 @@ async function executeTest(page, isMobile, isCallTaker) {
   // Go back to trip viewer, select Holmes station (first stop on trip viewer, no screenshot)
   await page.goBack()
   await page.waitForTimeout(5000)
-  await page.waitForSelector('.nearby-view')
   await percySnapshotWithWait(page, 'Back to Trip Viewer')
+  await page.waitForSelector('.nearby-view')
   await page.click('.percy-stop:first-of-type button:first-of-type')
 
   // Open schedule view
