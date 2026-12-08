@@ -1,10 +1,5 @@
 import { convertModeSettingValue } from '@opentripplanner/trip-form'
-import {
-  ModeButtonDefinition,
-  ModeSetting,
-  ModeSettingValues,
-  TransportMode
-} from '@opentripplanner/types'
+import { ModeSetting, ModeSettingValues } from '@opentripplanner/types'
 import { toDate } from 'date-fns-tz'
 import coreUtils from '@opentripplanner/core-utils'
 import qs from 'qs'
@@ -127,38 +122,4 @@ export function getDefaultModeButtons(state: AppReduxState): string[] {
   } else {
     return defaultModeButtons
   }
-}
-
-interface TransportModeConfig extends TransportMode {
-  requiredModeButtonKey?: string
-}
-
-interface ModeButtonDefinitionConfig extends ModeButtonDefinition {
-  modes?: TransportModeConfig[]
-}
-
-/**
- * Aggregates all the modes from the input mode button definitions
- * Should probably filter unique values, but it's not possible with a Set due to them being objects
- * @param modeButtonDefinitions Array of mode buttons
- * @returns All the (unique) modes from the buttons
- */
-export function aggregateModes(
-  modeButtonDefinitions: ModeButtonDefinitionConfig[]
-): TransportModeConfig[] {
-  const buttonKeys = (modeButtonDefinitions || []).map((mb) => mb.key)
-  return modeButtonDefinitions.reduce<Array<TransportModeConfig>>(
-    (array, combo) => {
-      combo?.modes?.forEach((mode) => {
-        if (
-          !mode.requiredModeButtonKey ||
-          buttonKeys.includes(mode.requiredModeButtonKey)
-        ) {
-          array.push(mode)
-        }
-      })
-      return array
-    },
-    new Array<TransportMode>()
-  )
 }
