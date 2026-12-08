@@ -262,7 +262,7 @@ async function executeTest(page, isMobile, isCallTaker) {
   await page.goBack()
   await page.waitForTimeout(5000)
   await percySnapshotWithWait(page, 'Back to Trip Viewer')
-  await page.waitForSelector('.nearby-view')
+  await page.waitForSelector('.percy-stop:first-of-type')
   await page.click('.percy-stop:first-of-type button:first-of-type')
 
   // Open schedule view
