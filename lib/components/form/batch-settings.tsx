@@ -156,7 +156,6 @@ function BatchSettings({
             id: 'components.BatchSearchScreen.modeSelectorLabel'
           })}
           modeButtons={processedModeButtons}
-          onSettingsUpdate={onSettingsUpdate(setQueryParam)}
           onToggleModeButton={setModeButton(
             enabledModeButtons,
             onSettingsUpdate(setQueryParam)

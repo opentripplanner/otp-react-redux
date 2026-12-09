@@ -260,11 +260,16 @@ modes:
       key: bicycle
       label: Bike
       modes:
+        # bicycle only
         - mode: BICYCLE
           input:
             direct: [BICYCLE]
             directOnly: true
+        # bicycle + transit
         - mode: BICYCLE
+          # id of the button/check box that has to be selected
+          # for this mode combination to be used.
+          requiredModeButtonKey: transit
           input:
             transit:
               access: [BICYCLE]
