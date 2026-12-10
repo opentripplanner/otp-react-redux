@@ -73,7 +73,7 @@ function addModes(modeList: string[], modesToAdd: string[] | null | undefined) {
 /**
  * Assembles the modes from the planConnection modes parameter into a comma-separated list.
  */
-export function getQueryModes(requestModes: PlanModesInput): string {
+export function getQueryModes(requestModes: PlanModesInput): string[] {
   const modes: string[] = []
   if (requestModes) {
     addModes(modes, requestModes.direct)
@@ -90,7 +90,7 @@ export function getQueryModes(requestModes: PlanModesInput): string {
     }
   }
 
-  return modes.join(',')
+  return modes
 }
 
 /**
@@ -110,7 +110,7 @@ export function summarizeQuery(
   const from = getLocationFriendlyLabel(intl, origin, locations)
   const to = getLocationFriendlyLabel(intl, destination, locations)
 
-  const modeList = getQueryModes(modes)
+  const modeList = getQueryModes(modes).join(',')
   const mode = hasTransit(modeList)
     ? intl.formatMessage({ id: 'common.modes.transit' })
     : toSentenceCase(modeList)
