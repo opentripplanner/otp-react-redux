@@ -73,7 +73,7 @@ function addModes(modeList: string[], modesToAdd: string[] | null | undefined) {
 /**
  * Assembles the modes from the planConnection modes parameter into a comma-separated list.
  */
-function getQueryModes(requestModes: PlanModesInput): string {
+export function getQueryModes(requestModes: PlanModesInput): string {
   const modes: string[] = []
   if (requestModes) {
     addModes(modes, requestModes.direct)
