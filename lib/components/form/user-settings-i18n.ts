@@ -1,5 +1,5 @@
 import { IntlShape } from 'react-intl'
-import { PlanModesInput } from '@opentripplanner/types'
+import { Location, PlanModesInput } from '@opentripplanner/types'
 import coreUtils from '@opentripplanner/core-utils'
 
 import { getFormattedPlaces, renderCoordinates } from '../../util/i18n'
@@ -119,4 +119,18 @@ export function summarizeQuery(
     { id: 'components.UserSettings.recentSearchSummary' },
     { from, mode, to }
   )
+}
+
+/**
+ * Converts a PlanLabeledLocationInput into a classic from/to location
+ */
+export function toQueryLocation({
+  label,
+  location
+}: PlanLabeledLocationInput): Location {
+  return {
+    lat: location.coordinate.latitude,
+    lon: location.coordinate.longitude,
+    name: label
+  }
 }
