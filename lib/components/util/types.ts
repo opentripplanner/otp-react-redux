@@ -2,6 +2,7 @@ import {
   Agency,
   MapLocationActionArg,
   Place,
+  PlanModesInput,
   Route,
   Stop
 } from '@opentripplanner/types'
@@ -131,4 +132,23 @@ export interface TimetableDataParams {
   date: string
   /** The GTFS ID of the route for which a timetable is being fetched */
   routeGtfsId: string
+}
+
+export interface PlanLocationInput {
+  coordinate: {
+    latitude: number
+    longitude: number
+  }
+}
+
+export interface PlanLabeledLocationInput {
+  label?: string
+  location: PlanLocationInput
+}
+
+export interface PlanConnectionQueryParams {
+  destination: PlanLabeledLocationInput
+  modes: PlanModesInput
+  origin: PlanLabeledLocationInput
+  // Add other fields as needed.
 }
