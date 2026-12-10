@@ -1,17 +1,22 @@
+import { IntlShape } from 'react-intl'
+import { PlanModesInput } from '@opentripplanner/types'
 import coreUtils from '@opentripplanner/core-utils'
 
 import { getFormattedPlaces, renderCoordinates } from '../../util/i18n'
+import {
+  PlanConnectionQueryParams,
+  PlanLabeledLocationInput
+} from '../util/types'
+import { UserSavedLocation } from '../user/types'
 
 const { hasTransit, toSentenceCase } = coreUtils.itinerary
 const { matchLatLon } = coreUtils.map
-
-// TODO: move to otp-ui/packages/core-utils/src/query.js
 
 /**
  * Method to only strip everything after a comma if a name is getting split off,
  * rather than numbers. This allows us to avoid only rendering the latitude
  */
-function stripAllButNameOfAddress(string) {
+function stripAllButNameOfAddress(string?: string): string | undefined {
   if (typeof string !== 'string') return string
 
   // If string contains any letters, split the string!
@@ -27,12 +32,18 @@ function stripAllButNameOfAddress(string) {
  * If the location or a matching one in the list of users locations contains a location name and address,
  * remove the address part.
  */
-function getLocationFriendlyLabel(intl, location, locations = []) {
+function getLocationFriendlyLabel(
+  intl: IntlShape,
+  location: PlanLabeledLocationInput,
+  locations: UserSavedLocation[] = []
+): string | undefined {
   const locationTypes = ['home', 'work', 'suggested']
   const { latitude: lat, longitude: lon } = location.location.coordinate
 
-  const match = locations.find((l) => matchLatLon(l, { lat, lon }))
-  return match && locationTypes.indexOf(match.type) !== -1
+  const match = locations.find((l) =>
+    matchLatLon({ lat: l.lat || 0, lon: l.lon || 0 }, { lat, lon })
+  )
+  return match && locationTypes.indexOf(match.type || '') !== -1
     ? getFormattedPlaces(match.type, intl)
     : match
     ? `${match.name} (${stripAllButNameOfAddress(match.address)})`
@@ -42,9 +53,9 @@ function getLocationFriendlyLabel(intl, location, locations = []) {
 /**
  * Generates a default label if none was provided.
  */
-function setPlaceLabelIfNull(place, intl) {
+function setPlaceLabelIfNull(place: PlanLabeledLocationInput, intl: IntlShape) {
   if (!place.label) {
-    const { latitude: lat, longitude: lon } = place.location.coordinates
+    const { latitude: lat, longitude: lon } = place.location.coordinate
     place.label = intl.formatMessage(
       { id: 'common.coordinates' },
       renderCoordinates(intl, { lat, lon })
@@ -55,15 +66,15 @@ function setPlaceLabelIfNull(place, intl) {
 /**
  * Helper to add a nullable list to another list.
  */
-function addModes(modeList, modesToAdd) {
+function addModes(modeList: string[], modesToAdd: string[] | null | undefined) {
   if (modesToAdd) modeList.push(...modesToAdd)
 }
 
 /**
  * Assembles the modes from the planConnection modes parameter into a comma-separated list.
  */
-function getQueryModes(requestModes) {
-  const modes = []
+function getQueryModes(requestModes: PlanModesInput): string {
+  const modes: string[] = []
   if (requestModes) {
     addModes(modes, requestModes.direct)
 
@@ -86,11 +97,15 @@ function getQueryModes(requestModes) {
  * Gets a friendly one-line string to summarize the query, typically in the form:
  * "Transit from Big Supermarket to home", or "Walk from work to 30.456, -84.002"
  */
-export function summarizeQuery(query, intl, locations = []) {
+export function summarizeQuery(
+  query: PlanConnectionQueryParams,
+  intl: IntlShape,
+  locations: UserSavedLocation[] = []
+): string {
   const { destination, modes, origin } = query
   if (!origin || !destination) return ''
-  setPlaceLabelIfNull(origin)
-  setPlaceLabelIfNull(destination)
+  setPlaceLabelIfNull(origin, intl)
+  setPlaceLabelIfNull(destination, intl)
 
   const from = getLocationFriendlyLabel(intl, origin, locations)
   const to = getLocationFriendlyLabel(intl, destination, locations)
