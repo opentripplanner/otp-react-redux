@@ -99,7 +99,7 @@ const PatternRow = ({
         </div>
         {/* next departure preview (only shows up to 3 entries) */}
         {hasStopTimes && (
-          <NextTripPreview className="departure-times">
+          <NextTripPreview className="departure-times percy-shrink">
             {homeTimezone && (
               <p aria-hidden className="day-label">
                 <StopTimeDifferentDay

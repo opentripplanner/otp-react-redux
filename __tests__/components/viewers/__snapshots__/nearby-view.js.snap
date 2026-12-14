@@ -70,6 +70,25 @@ exports[`components > viewers > nearby view renders nothing on a blank page 1`] 
                 title="components.NearbyView.header"
               />
             </Connect(PageTitle)>
+            <Connect(InjectUrlParams)
+              params={
+                {
+                  "entityId": undefined,
+                }
+              }
+            >
+              <InjectUrlParams
+                injectUrlParams={[Function]}
+                params={
+                  {
+                    "entityId": undefined,
+                  }
+                }
+                setUrlSearch={[Function]}
+                subtractUrlParams={[Function]}
+                syncUrlToParams={[Function]}
+              />
+            </Connect(InjectUrlParams)>
             <styled.span
               as="h3"
               style={
@@ -4455,6 +4474,25 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                 title="components.NearbyView.header"
               />
             </Connect(PageTitle)>
+            <Connect(InjectUrlParams)
+              params={
+                {
+                  "entityId": undefined,
+                }
+              }
+            >
+              <InjectUrlParams
+                injectUrlParams={[Function]}
+                params={
+                  {
+                    "entityId": undefined,
+                  }
+                }
+                setUrlSearch={[Function]}
+                subtractUrlParams={[Function]}
+                syncUrlToParams={[Function]}
+              />
+            </Connect(InjectUrlParams)>
             <styled.span
               as="h3"
               style={
@@ -8372,11 +8410,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/kcm:36940"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -10742,11 +10775,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/kcm:36940"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -10757,11 +10785,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/kcm:36940"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -12444,10 +12467,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -13416,10 +13439,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -14293,10 +14316,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -16481,11 +16504,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/40:990003"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -18028,11 +18046,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/40:990003"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -18043,11 +18056,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/40:990003"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -19263,10 +19271,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -20058,10 +20066,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -20608,10 +20616,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -25180,11 +25188,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/kcm:16430"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -27858,11 +27861,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/kcm:16430"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -27873,11 +27871,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/kcm:16430"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -29714,10 +29707,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -30699,10 +30692,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -31606,10 +31599,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -32401,10 +32394,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -36367,11 +36360,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/kcm:16440"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -37933,11 +37921,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/kcm:16440"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -37948,11 +37931,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/kcm:16440"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -39168,10 +39146,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -40110,10 +40088,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -40905,10 +40883,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -43835,11 +43813,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/40:990004"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -46082,11 +46055,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/40:990004"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -46097,11 +46065,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/40:990004"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -47823,10 +47786,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -51183,11 +51146,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/kcm:23561"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -53861,11 +53819,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/kcm:23561"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -53876,11 +53829,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/kcm:23561"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -55652,10 +55600,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -56499,10 +56447,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -57376,10 +57324,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -58288,10 +58236,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -59135,10 +59083,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -59956,10 +59904,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -63352,11 +63300,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                   "render": [Function],
                                 }
                               }
-                              actionParams={
-                                {
-                                  "entityId": undefined,
-                                }
-                              }
                               actionPath="/schedule/kcm:36931"
                               actionText={
                                 <Memo(MemoizedFormattedMessage)
@@ -65722,11 +65665,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                         }
                                       }
                                       to="/schedule/kcm:36931"
-                                      toParams={
-                                        {
-                                          "entityId": undefined,
-                                        }
-                                      }
                                     >
                                       <Connect(Component)
                                         className="sc-jcVcSv fpGUGz stop-header-action"
@@ -65737,11 +65675,6 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                           }
                                         }
                                         to="/schedule/kcm:36931"
-                                        toParams={
-                                          {
-                                            "entityId": undefined,
-                                          }
-                                        }
                                       >
                                         <a
                                           className="sc-jcVcSv fpGUGz stop-header-action"
@@ -67424,10 +67357,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -68396,10 +68329,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
@@ -69273,10 +69206,10 @@ exports[`components > viewers > nearby view renders proper scooter dates 1`] = `
                                             </span>
                                           </div>
                                           <styled.ol
-                                            className="departure-times"
+                                            className="departure-times percy-shrink"
                                           >
                                             <ol
-                                              className="sc-khAkCZ iTJzSf departure-times"
+                                              className="sc-khAkCZ iTJzSf departure-times percy-shrink"
                                             >
                                               <p
                                                 aria-hidden={true}
