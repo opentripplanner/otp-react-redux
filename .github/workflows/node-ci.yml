@@ -19,8 +19,8 @@ jobs:
         uses: actions/setup-node@v1
         with:
           node-version: 22.x
-      - name: Install npm packages using cache
-        uses: bahmutov/npm-install@v1
+      - name: Install npm packages
+        run: yarn --frozen-lockfile
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
