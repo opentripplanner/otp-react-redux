@@ -32,9 +32,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '27'
-      - name: Download Percy configs
+      - name: Download Percy configs, including graph.obj
         run: >
-          curl -O ${{ secrets.PERCY_MOCK_CONFIG_BASE }}/graph.obj &&
+          curl -O ${{ secrets.PERCY_MOCK_CONFIG_BASE }}/graph-1211.obj &&
           cd percy &&
           curl -O ${{ secrets.PERCY_MOCK_CONFIG_BASE }}/percy-mock-config${{ matrix.suffix }}.yml && 
           curl -O ${{ secrets.PERCY_MOCK_CONFIG_BASE }}/percy-mock-config${{ matrix.suffix }}.js
