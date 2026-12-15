@@ -2578,7 +2578,7 @@
   dependencies:
     "@styled-icons/bootstrap" "^10.47.0"
 
-"@opentripplanner/core-utils@17.0.1", "@opentripplanner/core-utils@^17.0.0", "@opentripplanner/core-utils@^17.0.1":
+"@opentripplanner/core-utils@17.0.1", "@opentripplanner/core-utils@^17.0.1":
   version "17.0.1"
   resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-17.0.1.tgz#8259a8ca46475b20fb198e21edddba18632b6c75"
   integrity sha512-QBuCRobEdSyaa+HXnQVQjFCH7JPfgJs00d+HjJ+c1wKJ0D6fH5MnTmj+mOZ3Lp2ydz6ScySakGReNBbTbx1ncw==
@@ -2649,7 +2649,7 @@
     "@opentripplanner/location-icon" "^2.0.0"
     flat "^5.0.2"
 
-"@opentripplanner/geocoder@^3.1.5":
+"@opentripplanner/geocoder@^3.1.2", "@opentripplanner/geocoder@^3.1.5":
   version "3.1.5"
   resolved "https://registry.yarnpkg.com/@opentripplanner/geocoder/-/geocoder-3.1.5.tgz#a18056394dcddff0ab86e8052f2b32e1ca1ee055"
   integrity sha512-xP+fuUl+oOibTdcYmzHJ4u2Fa/xXNyXXiMV23DS3QbZc+zt1FzKcSfbx+JxCBUAnZlgxGgvi9gFSgP45vjh7jg==
@@ -2674,13 +2674,13 @@
     "@opentripplanner/core-utils" "^16.0.3"
     prop-types "^15.7.2"
 
-"@opentripplanner/itinerary-body@9.12.1":
-  version "9.12.1"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/itinerary-body/-/itinerary-body-9.12.1.tgz#ed529d1cdd0d9163342a7283ea4aae120f988fa3"
-  integrity sha512-aDxmCFDyd8g5jzjLFreSA3+JwlegfD9FQkmn+QhDYnIje5GZxv8EgGaYLXdQTQdCbYgNbHA3QaxHi6M5RWZYPQ==
+"@opentripplanner/itinerary-body@9.11.1":
+  version "9.11.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/itinerary-body/-/itinerary-body-9.11.1.tgz#c9c2f78a529027d1858f1a8be29ba02302e04e11"
+  integrity sha512-qiwm01mSymQuMIClyEp5x6NbFXTuB7JyfxlFl0+50yKSp2mYHF5pk5miFUZlOKgQ+sFPDt+nleC+JEZfMk3YAg==
   dependencies:
     "@opentripplanner/building-blocks" "^3.2.0"
-    "@opentripplanner/core-utils" "^17.0.0"
+    "@opentripplanner/core-utils" "^16.3.2"
     "@opentripplanner/humanize-distance" "^2.1.1"
     "@opentripplanner/icons" "^4.1.4"
     "@opentripplanner/location-icon" "^2.0.0"
@@ -2714,14 +2714,14 @@
     react-resize-detector "^4.2.1"
     string-similarity "^4.0.4"
 
-"@opentripplanner/location-field@4.2.2":
-  version "4.2.2"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/location-field/-/location-field-4.2.2.tgz#34375cc3fab4ee89d409c45c5bfbf75a20c88049"
-  integrity sha512-9P9ifcl1tiTQzby/eL+jSuepQDNQWGQHU0bKmhESBUUYYkigg+HgmGsroeeG6X6oNjHPjkvA+bxGaoAN1om7Qw==
+"@opentripplanner/location-field@4.2.1":
+  version "4.2.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/location-field/-/location-field-4.2.1.tgz#6db61e98da2bd89ec5d1290588a64050aafeebb3"
+  integrity sha512-Y06OL2Lnxk+GAZj7C7X5CIzWU6yhjydrgATu8OzzYE4pgidc9bGEjts+3N7M5xhBUgxdR/UohrKCqX6T/8oO4Q==
   dependencies:
     "@conveyal/geocoder-arcgis-geojson" "^0.0.3"
-    "@opentripplanner/core-utils" "^16.3.2"
-    "@opentripplanner/geocoder" "^3.1.5"
+    "@opentripplanner/core-utils" "^16.1.0"
+    "@opentripplanner/geocoder" "^3.1.2"
     "@opentripplanner/humanize-distance" "^2.1.1"
     "@opentripplanner/location-icon" "^2.0.0"
     "@styled-icons/fa-solid" "^10.34.0"
