@@ -16,8 +16,8 @@
     "semantic-release": "semantic-release",
     "start": "yarn && patch-package && vite",
     "percy-preview": "vite preview",
-    "percy-otp-download": "curl -O https://otp-repo.ibi-transit.com/otp-latest-upstream-merge-2026-11-03.jar",
-    "percy-otp-server": "java -jar otp-latest-upstream-merge-2026-11-03.jar --load ."
+    "percy-otp-download": "curl -O https://otp-repo.ibi-transit.com/otp-latest-upstream-merge-2026-12-11.jar",
+    "percy-otp-server": "java -jar otp-latest-upstream-merge-2026-12-11.jar --load ."
   },
   "engines": {
     "node": ">=17"
