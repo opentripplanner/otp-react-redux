@@ -40,8 +40,8 @@ jobs:
           curl -O ${{ secrets.PERCY_MOCK_CONFIG_BASE }}/percy-mock-config${{ matrix.suffix }}.js
       - name: Download latest OTP
         run: yarn percy-otp-download
-      - name: Install npm packages
-        run: yarn --frozen-lockfile
+      - name: Install npm packages using cache
+        uses: bahmutov/npm-install@v1
       - name: Build OTP-RR
         run: yarn build
         env:
