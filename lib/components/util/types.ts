@@ -149,6 +149,8 @@ export interface PlanLabeledLocationInput {
 export interface PlanConnectionQueryParams {
   destination: PlanLabeledLocationInput
   modes: PlanModesInput
+  // modesSet is only used in OTP-RR.
+  modesSet: Set<string>
   origin: PlanLabeledLocationInput
   // Add other fields as needed.
 }
