@@ -442,9 +442,9 @@ class MetroItinerary extends NarrativeItinerary {
                             duration={
                               /* If the walk time is truly zero, show 0. But if the walk time is just less 
                               than a minute, round up to the nearest minute to avoid showing no walk time. */
-                              summaryTiming.walkTime > 0
-                                ? ensureAtLeastOneMinute(summaryTiming.walkTime)
-                                : summaryTiming.walkTime
+                              itinerary.walkTime > 0
+                                ? ensureAtLeastOneMinute(itinerary.walkTime)
+                                : itinerary.walkTime
                             }
                             includeSeconds={false}
                           />
