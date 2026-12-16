@@ -89,140 +89,139 @@ describe('util > user', () => {
   describe('tidyRecentSearches', () => {
     it('should remove duplicate search entries', () => {
       const intlDistrict = {
-        lat: 47.598365,
-        lon: -122.327994,
-        name: 'International District/Chinatown, International District, Seattle, WA'
+        label:
+          'International District/Chinatown, International District, Seattle, WA',
+        location: {
+          coordinate: {
+            latitude: 47.598365,
+            longitude: -122.327994
+          }
+        }
       }
       const pikePlace = {
-        lat: 47.609541,
-        lon: -122.342621,
-        name: 'Pike Place Market, Pike Place Market, Seattle, WA'
+        label: 'Pike Place Market, Pike Place Market, Seattle, WA',
+        location: {
+          coordinate: {
+            latitude: 47.609541,
+            longitude: -122.342621
+          }
+        }
       }
       const spaceNeedle = {
-        lat: 47.620336,
-        lon: -122.349314,
-        name: 'Space Needle, Broad Street, Lower Queen Anne, Seattle, WA'
+        label: 'Space Needle, Broad Street, Lower Queen Anne, Seattle, WA',
+        location: {
+          coordinate: {
+            lat: 47.620336,
+            lon: -122.349314
+          }
+        }
       }
 
       const recentSearches = [
         {
           id: '5033e199-f196-4bd8-b590-86c6e9c81a14',
           query: {
-            date: '2025-02-25',
-            departArrive: 'NOW',
-            from: pikePlace,
+            dateTime: {
+              earliestDeparture: '2025-02-25T05:22-05:00'
+            },
+            destination: spaceNeedle,
             modes: [
               {
-                mode: 'BUS',
-                qualifier: null
+                mode: 'BUS'
               },
               {
-                mode: 'TRAM',
-                qualifier: null
+                mode: 'TRAM'
               },
               {
-                mode: 'RAIL',
-                qualifier: null
+                mode: 'RAIL'
               }
             ],
-            time: '05:22',
-            to: spaceNeedle
+            origin: pikePlace
           },
           timestamp: 1740489995245
         },
         {
           id: '68d6f576-c039-4cd0-a528-94ad3f1868b9',
           query: {
-            date: '2025-02-25',
-            departArrive: 'NOW',
-            from: pikePlace,
+            dateTime: {
+              earliestDeparture: '2025-02-25T05:22-05:00'
+            },
+            destination: intlDistrict,
             modes: [
               {
-                mode: 'TRANSIT',
-                qualifier: null
+                mode: 'TRANSIT'
               }
             ],
-            time: '05:22',
-            to: intlDistrict
+            origin: pikePlace
           },
           timestamp: 1740490006473
         },
         {
           id: '31de440b-c412-439f-b759-6b687a54762f',
           query: {
-            date: '2025-02-25',
-            departArrive: 'NOW',
-            from: pikePlace,
+            dateTime: {
+              earliestDeparture: '2025-02-25T05:22-05:00'
+            },
+            destination: spaceNeedle,
             modes: [
               {
-                mode: 'BUS',
-                qualifier: null
+                mode: 'BUS'
               },
               {
-                mode: 'TRAM',
-                qualifier: null
+                mode: 'TRAM'
               },
               {
-                mode: 'RAIL',
-                qualifier: null
+                mode: 'RAIL'
               }
             ],
-            time: '05:22',
-            to: spaceNeedle
+            origin: pikePlace
           },
           timestamp: 1740490025388
         },
         {
           id: '452e68d9-df7c-41ce-894e-4754908d7646',
           query: {
-            date: '2025-02-25',
-            departArrive: 'NOW',
-            from: spaceNeedle,
+            dateTime: {
+              earliestDeparture: '2025-02-25T05:22-05:00'
+            },
+            destination: intlDistrict,
             modes: [
               {
-                mode: 'TRANSIT',
-                qualifier: null
+                mode: 'TRANSIT'
               },
               {
-                mode: 'BUS',
-                qualifier: null
+                mode: 'BUS'
               },
               {
-                mode: 'TRAM',
-                qualifier: null
+                mode: 'TRAM'
               },
               {
-                mode: 'RAIL',
-                qualifier: null
+                mode: 'RAIL'
               }
             ],
-            time: '05:22',
-            to: intlDistrict
+            origin: spaceNeedle
           },
           timestamp: 1740490040300
         },
         {
           id: '4fa6d241-f0ac-43ae-963a-e7e418810a8b',
           query: {
-            date: '2025-02-25',
-            departArrive: 'NOW',
-            from: spaceNeedle,
+            dateTime: {
+              earliestDeparture: '2025-02-25T05:22-05:00'
+            },
+            destination: intlDistrict,
             modes: [
               {
-                mode: 'BUS',
-                qualifier: null
+                mode: 'BUS'
               },
               {
-                mode: 'TRAM',
-                qualifier: null
+                mode: 'TRAM'
               },
               {
-                mode: 'RAIL',
-                qualifier: null
+                mode: 'RAIL'
               }
             ],
-            time: '05:22',
-            to: intlDistrict
+            origin: spaceNeedle
           },
           timestamp: 1740490470013
         }
