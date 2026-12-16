@@ -2578,10 +2578,10 @@
   dependencies:
     "@styled-icons/bootstrap" "^10.47.0"
 
-"@opentripplanner/core-utils@17.0.1", "@opentripplanner/core-utils@^17.0.1":
-  version "17.0.1"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-17.0.1.tgz#8259a8ca46475b20fb198e21edddba18632b6c75"
-  integrity sha512-QBuCRobEdSyaa+HXnQVQjFCH7JPfgJs00d+HjJ+c1wKJ0D6fH5MnTmj+mOZ3Lp2ydz6ScySakGReNBbTbx1ncw==
+"@opentripplanner/core-utils@17.0.2":
+  version "17.0.2"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-17.0.2.tgz#f3fd3d3eef777916974fbbeb3e523c96ba657d70"
+  integrity sha512-x864rCR2xpsTo+3WkbHW9R2XkPZN6lViCZHBgWehizqobbKfIOTvFi2AiUcsBadJaZjnCy/g3k6yYG4F2/nRAQ==
   dependencies:
     "@conveyal/lonlat" "^1.4.1"
     "@mapbox/polyline" "^1.1.1"
@@ -2616,6 +2616,23 @@
   version "16.3.2"
   resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-16.3.2.tgz#5e651e1d4385ee48dc43284419dca959c8f24ce6"
   integrity sha512-Q9Zcz+Ua5CD0OWDc1vqc7V7Oo7c67DHHUyAtmkTwo5ZRq3jrWCPJQfneVY3d5s7vaYlmxgJCBILnC6083fwUDA==
+  dependencies:
+    "@conveyal/lonlat" "^1.4.1"
+    "@mapbox/polyline" "^1.1.1"
+    "@opentripplanner/geocoder" "^3.1.5"
+    "@styled-icons/foundation" "^10.34.0"
+    "@turf/along" "^7.3.1"
+    chroma-js "^3.2.0"
+    date-fns "^3.6.0"
+    date-fns-tz "^3.2.0"
+    graphql "^16.6.0"
+    lodash.clonedeep "^4.5.0"
+    qs "^6.9.1"
+
+"@opentripplanner/core-utils@^17.0.1":
+  version "17.0.1"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/core-utils/-/core-utils-17.0.1.tgz#8259a8ca46475b20fb198e21edddba18632b6c75"
+  integrity sha512-QBuCRobEdSyaa+HXnQVQjFCH7JPfgJs00d+HjJ+c1wKJ0D6fH5MnTmj+mOZ3Lp2ydz6ScySakGReNBbTbx1ncw==
   dependencies:
     "@conveyal/lonlat" "^1.4.1"
     "@mapbox/polyline" "^1.1.1"
