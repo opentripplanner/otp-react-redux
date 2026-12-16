@@ -9,7 +9,7 @@ import {
 } from '../util/types'
 import { UserSavedLocation } from '../user/types'
 
-const { hasTransit, toSentenceCase } = coreUtils.itinerary
+const { isTransit, toSentenceCase } = coreUtils.itinerary
 const { matchLatLon } = coreUtils.map
 
 /**
@@ -110,10 +110,10 @@ export function summarizeQuery(
   const from = getLocationFriendlyLabel(intl, origin, locations)
   const to = getLocationFriendlyLabel(intl, destination, locations)
 
-  const modeList1 = [...(modesList || [])].join(',')
-  const mode = hasTransit(modeList1)
+  const modeArray = [...(modesList || [])]
+  const mode = modeArray.find(isTransit)
     ? intl.formatMessage({ id: 'common.modes.transit' })
-    : toSentenceCase(modeList1)
+    : toSentenceCase(intl.formatList(modeArray, { type: 'disjunction' }))
 
   return intl.formatMessage(
     { id: 'components.UserSettings.recentSearchSummary' },
