@@ -16,8 +16,8 @@
     "semantic-release": "semantic-release",
     "start": "yarn && patch-package && vite",
     "percy-preview": "vite preview",
-    "percy-otp-download": "curl -O https://otp-repo.ibi-transit.com/otp-latest-upstream-merge-2026-11-03.jar",
-    "percy-otp-server": "java -jar otp-latest-upstream-merge-2026-11-03.jar --load ."
+    "percy-otp-download": "curl -O https://otp-repo.ibi-transit.com/otp-latest-upstream-merge-2026-12-11.jar",
+    "percy-otp-server": "java -jar otp-latest-upstream-merge-2026-12-11.jar --load ."
   },
   "engines": {
     "node": ">=17"
@@ -45,7 +45,7 @@
     "@opentripplanner/geocoder": "^3.1.5",
     "@opentripplanner/humanize-distance": "^2.1.1",
     "@opentripplanner/icons": "4.1.4",
-    "@opentripplanner/itinerary-body": "9.11.0",
+    "@opentripplanner/itinerary-body": "9.11.1",
     "@opentripplanner/location-field": "4.2.1",
     "@opentripplanner/location-icon": "^2.0.0",
     "@opentripplanner/map-popup": "8.1.0",
@@ -58,7 +58,7 @@
     "@opentripplanner/timetable": "2.0.1",
     "@opentripplanner/transit-vehicle-overlay": "7.2.0",
     "@opentripplanner/transitive-overlay": "8.0.0",
-    "@opentripplanner/trip-details": "^9.2.1",
+    "@opentripplanner/trip-details": "^9.2.2",
     "@opentripplanner/trip-form": "8.1.0",
     "@opentripplanner/trip-viewer-overlay": "5.0.2",
     "@opentripplanner/vehicle-rental-overlay": "6.0.2",
