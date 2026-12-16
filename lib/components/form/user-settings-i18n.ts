@@ -102,7 +102,7 @@ export function summarizeQuery(
   intl: IntlShape,
   locations: UserSavedLocation[] = []
 ): string {
-  const { destination, modes, origin } = query
+  const { destination, modesList, origin } = query
   if (!origin || !destination) return ''
   setPlaceLabelIfNull(origin, intl)
   setPlaceLabelIfNull(destination, intl)
@@ -110,10 +110,10 @@ export function summarizeQuery(
   const from = getLocationFriendlyLabel(intl, origin, locations)
   const to = getLocationFriendlyLabel(intl, destination, locations)
 
-  const modeList = getQueryModes(modes).join(',')
-  const mode = hasTransit(modeList)
+  const modeList1 = [...(modesList || [])].join(',')
+  const mode = hasTransit(modeList1)
     ? intl.formatMessage({ id: 'common.modes.transit' })
-    : toSentenceCase(modeList)
+    : toSentenceCase(modeList1)
 
   return intl.formatMessage(
     { id: 'components.UserSettings.recentSearchSummary' },
