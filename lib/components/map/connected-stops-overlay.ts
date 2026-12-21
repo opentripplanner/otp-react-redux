@@ -1,12 +1,26 @@
 import { connect } from 'react-redux'
 import { Stop } from '@opentripplanner/types'
-import StopsOverlay, { isGeoJsonFlex } from '@opentripplanner/stops-overlay'
+import StopsOverlay from '@opentripplanner/stops-overlay'
 
 import * as apiActions from '../../actions/api'
 import * as mapActions from '../../actions/map'
 import * as uiActions from '../../actions/ui'
 import { AppReduxState } from '../../util/state-types'
 import { MainPanelContent } from '../../actions/ui-constants'
+import { Pattern } from '../util/types'
+
+function isFlexFixedStop(s: Stop) {
+  const { geoJson } = s.geometries || {}
+  return geoJson && 'geometries' in geoJson
+    ? geoJson.geometries?.[0]?.type === 'Point'
+    : false
+}
+
+function indexFixedStops(pattern: Pattern, stopsById: Record<string, Stop>) {
+  pattern.stops
+    ?.filter(isFlexFixedStop)
+    ?.forEach((s: Stop) => (stopsById[s.id] = s))
+}
 
 // connect to the redux store
 
@@ -14,7 +28,7 @@ const mapStateToProps = (state: AppReduxState) => {
   const { highlightedStop, mainPanelContent, viewedRoute } = state.otp.ui
   const { patternId, routeId } = viewedRoute || {}
   // FIXME: What type to use here? We don't have one that matches for Pattern.
-  const { patterns, v2 }: { patterns: Record<string, any>; v2: boolean } =
+  const { patterns, v2 }: { patterns: Record<string, Pattern>; v2: boolean } =
     state.otp.transitIndex.routes?.[routeId] || {}
 
   let minZoom = 15
@@ -28,19 +42,11 @@ const mapStateToProps = (state: AppReduxState) => {
     // Avoid duplicates.
     const stopsById: Record<string, Stop> = {}
     // Display stops for the selected pattern for a route.
+    // If a flex route is being shown, only show fixed stops (flex zones should be shown as their own tile layer).
     if (v2 && !patternId) {
-      // If a flex route is being shown, show flex zones from all patterns
-      // using the stops overlay, whether the pattern viewer is active or not.
-
-      // Preferably, the flex zones would be rendered in a separate layer.
-      // However, without changes to GraphQL, getting this data is very expensive
-      Object.values(patterns).forEach((p) => {
-        p?.stops
-          ?.filter((s: Stop) => isGeoJsonFlex(s.geometries?.geoJson))
-          ?.forEach((s: Stop) => (stopsById[s.id] = s))
-      })
+      Object.values(patterns).forEach((p) => indexFixedStops(p, stopsById))
     } else if (patternId) {
-      patterns?.[patternId]?.stops?.forEach((s: Stop) => (stopsById[s.id] = s))
+      indexFixedStops(patterns?.[patternId], stopsById)
     }
 
     stops = Object.values(stopsById)
