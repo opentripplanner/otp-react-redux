@@ -465,6 +465,7 @@ class DefaultMap extends Component<DefaultMapProps> {
           {/* The default overlays */}
           <EndpointsOverlay />
           <RouteViewerOverlay />
+          <StopsOverlay />
           <TransitVehicleOverlay
             id={routeBasedTransitVehicleOverlayNameOverride?.name}
             key={routeBasedTransitVehicleOverlayNameOverride?.name}
