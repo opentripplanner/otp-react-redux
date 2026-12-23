@@ -27,7 +27,6 @@ function indexFixedStops(pattern: Pattern, stopsById: Record<string, Stop>) {
 const mapStateToProps = (state: AppReduxState) => {
   const { highlightedStop, mainPanelContent, viewedRoute } = state.otp.ui
   const { patternId, routeId } = viewedRoute || {}
-  // FIXME: What type to use here? We don't have one that matches for Pattern.
   const { patterns, v2 }: { patterns: Record<string, Pattern>; v2: boolean } =
     state.otp.transitIndex.routes?.[routeId] || {}
 
