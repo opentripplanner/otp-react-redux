@@ -5,7 +5,7 @@ import StopsOverlay from '@opentripplanner/stops-overlay'
 import * as mapActions from '../../actions/map'
 import * as uiActions from '../../actions/ui'
 import { AppReduxState } from '../../util/state-types'
-import { MainPanelContent } from '../../actions/ui-constants'
+import { getActivePatterns, isRouteOrPatternViewer } from '../../util/ui'
 import { Pattern } from '../util/types'
 
 function isFlexFixedStop(s: Stop) {
@@ -28,23 +28,18 @@ function indexFixedStops(pattern: Pattern, stopsById: Record<string, Stop>) {
 
 const mapStateToProps = (state: AppReduxState) => {
   const { highlightedStop, mainPanelContent, viewedRoute } = state.otp.ui
-  const { patternId, routeId } = viewedRoute || {}
-  const { patterns, v2 }: { patterns: Record<string, Pattern>; v2: boolean } =
-    state.otp.transitIndex.routes?.[routeId] || {}
+  const patterns = getActivePatterns(state)
 
   let minZoom = 15
   let stops: Stop[] = []
 
-  if (
-    (mainPanelContent === MainPanelContent.ROUTE_VIEWER ||
-      mainPanelContent === MainPanelContent.PATTERN_VIEWER) &&
-    patterns
-  ) {
+  if (isRouteOrPatternViewer(mainPanelContent) && patterns) {
     // Avoid duplicates.
     const stopsById: Record<string, Stop> = {}
     // Display stops for the selected pattern for a route.
     // If a flex route is being shown, only show fixed stops (flex zones should be shown as their own tile layer).
-    if (v2 && !patternId) {
+    const { patternId } = viewedRoute || {}
+    if (!patternId) {
       Object.values(patterns).forEach((p) => indexFixedStops(p, stopsById))
     } else if (patternId) {
       indexFixedStops(patterns?.[patternId], stopsById)
