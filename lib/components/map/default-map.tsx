@@ -52,6 +52,7 @@ import ParkAndRideOverlay from './connected-park-and-ride-overlay'
 import PointPopup from './point-popup'
 import RoutePreviewOverlay from './route-preview-overlay'
 import RouteViewerOverlay from './connected-route-viewer-overlay'
+import RouteViewerStopsOverlay from './connected-route-viewer-stops-overlay'
 import StopsOverlay from './connected-stops-overlay'
 import TransitiveOverlay from './connected-transitive-overlay'
 import TransitVehicleOverlay from './connected-transit-vehicle-overlay'
@@ -465,6 +466,7 @@ class DefaultMap extends Component<DefaultMapProps> {
           {/* The default overlays */}
           <EndpointsOverlay />
           <RouteViewerOverlay />
+          <RouteViewerStopsOverlay />
           <TransitVehicleOverlay
             id={routeBasedTransitVehicleOverlayNameOverride?.name}
             key={routeBasedTransitVehicleOverlayNameOverride?.name}

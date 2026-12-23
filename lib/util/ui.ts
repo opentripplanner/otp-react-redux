@@ -1,6 +1,11 @@
 /* eslint-disable camelcase */
 import { FormikProps } from 'formik'
 
+import { MainPanelContent } from '../actions/ui-constants'
+import { Pattern } from '../components/util/types'
+
+import { AppReduxState } from './state-types'
+
 /**
  * @param string the string to test.
  * @returns true if the string is null or of zero length.
@@ -149,4 +154,27 @@ export function getMapToggleNewItineraryView(
     default:
       return ItineraryView.LIST
   }
+}
+
+export function isRouteOrPatternViewer(mainPanelContent: number): boolean {
+  return (
+    mainPanelContent === MainPanelContent.ROUTE_VIEWER ||
+    mainPanelContent === MainPanelContent.PATTERN_VIEWER
+  )
+}
+
+export function getActivePatterns(
+  state: AppReduxState
+): Record<string, Pattern> {
+  const { viewedRoute } = state.otp.ui
+  const { routeId } = viewedRoute || {}
+  const { patterns }: { patterns: Record<string, Pattern>; v2: boolean } =
+    state.otp.transitIndex.routes?.[routeId] || {}
+  return patterns
+}
+
+export function isPopulatedRouteOrPatternViewer(state: AppReduxState): boolean {
+  const { mainPanelContent } = state.otp.ui
+  const patterns = getActivePatterns(state)
+  return isRouteOrPatternViewer(mainPanelContent) && !!patterns
 }

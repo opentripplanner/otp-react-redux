@@ -1,6 +1,8 @@
 import { connect } from 'react-redux'
 import RouteViewerOverlay from '@opentripplanner/route-viewer-overlay'
 
+import { Pattern } from '../util/types'
+
 /**
  * Helper function to extract the desired route object from the state.
  */
@@ -8,6 +10,21 @@ const extractRoute = (state: any) => {
   const { routeId } = state.otp.ui.viewedRoute || {}
   const { routes } = state.otp.transitIndex
   return routeId && routes ? routes[routeId] : {}
+}
+
+/**
+ * When showing all patterns, hide patterns that are shown as broken straight lines between stops,
+ * i.e. the number of points in the pattern shape equals the number of stops in the pattern.
+ */
+function removePatternsWithBrokenGeometry(patterns: Record<string, Pattern>) {
+  const patternsWithNonTrivialGeometry = { ...patterns }
+  Object.keys(patternsWithNonTrivialGeometry).forEach((k) => {
+    const { patternGeometry, stops } = patternsWithNonTrivialGeometry[k]
+    if (patternGeometry && stops && patternGeometry.length === stops.length) {
+      delete patternsWithNonTrivialGeometry[k]
+    }
+  })
+  return patternsWithNonTrivialGeometry || {}
 }
 
 /**
@@ -21,15 +38,26 @@ const getRouteData = (state: any) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { patterns, vehicles, ...otherRouteData } = extractRoute(state)
 
-  const filteredPatterns =
-    patternId && patterns
-      ? {
-          // If a pattern is selected, hide all other patterns
-          [patternId]: patterns[patternId]
-        }
-      : patterns || []
+  const patternsWithNonTrivialGeometry =
+    removePatternsWithBrokenGeometry(patterns)
 
-  return { ...otherRouteData, patterns: filteredPatterns }
+  // If a pattern is selected, hide all other patterns
+  const filteredPatterns = patternId
+    ? patterns && patternsWithNonTrivialGeometry[patternId]
+      ? {
+          [patternId]: patternsWithNonTrivialGeometry[patternId]
+        }
+      : {}
+    : patternsWithNonTrivialGeometry
+
+  return {
+    ...otherRouteData,
+    filteredPatterns,
+    patterns:
+      Object.keys(patternsWithNonTrivialGeometry).length === 0
+        ? patterns || {}
+        : filteredPatterns
+  }
 }
 
 /** Used to avoid unnecessary rerenderings */
@@ -64,9 +92,17 @@ const mapStateToProps = (state: any) => {
     routeData = getRouteData(state)
   }
 
+  // If all patterns are broken lines, hide them from display by reducing opacity.
+  // Path override props can't be zero, otherwise they'll be overridden by route props in OTP-UI.
+  const path =
+    Object.keys(routeData.filteredPatterns).length === 0
+      ? { opacity: 0.01 }
+      : undefined
+
   return {
     clipToPatternStops:
       state.otp.config.routeViewer?.hideRouteShapesWithinFlexZones,
+    path,
     routeData
   }
 }
