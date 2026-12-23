@@ -160,6 +160,7 @@ const ReportIssueButton = injectIntl(ReportIssueButtonBase)
 
 interface LinkButtonProps {
   Icon: ComponentType
+  className?: string
   onClick: () => void
   text: ReactNode
   url?: string
@@ -173,11 +174,11 @@ class LinkButton extends Component<LinkButtonProps> {
   }
 
   render() {
-    const { Icon, onClick, text } = this.props
+    const { className, Icon, onClick, text } = this.props
     return (
       <div>
         <Button
-          className="tool-button"
+          className={`tool-button ${className}`}
           onClick={onClick || this._onClick}
           role="link"
         >
@@ -249,6 +250,7 @@ const TripTools = ({
       case 'START_OVER':
         buttonComponents.push(
           <LinkButton
+            className="start-over-button"
             Icon={Undo}
             onClick={() => startOverFromInitialUrl()}
             text={<FormattedMessage id="common.forms.startOver" />}
