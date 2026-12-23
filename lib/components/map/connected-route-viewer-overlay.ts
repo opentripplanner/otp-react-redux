@@ -93,7 +93,7 @@ const mapStateToProps = (state: any) => {
   }
 
   // If all patterns are broken lines, hide them from display by reducing opacity.
-  // Path override props can't be zero, otherwise they'll be overriden by route props in OTP-UI.
+  // Path override props can't be zero, otherwise they'll be overridden by route props in OTP-UI.
   const path =
     Object.keys(routeData.filteredPatterns).length === 0
       ? { opacity: 0.01 }
