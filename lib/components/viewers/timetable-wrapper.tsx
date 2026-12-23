@@ -300,6 +300,7 @@ const TimeTableWrapper = (props: TimeTableWrapperProps): JSX.Element => {
             directionId={directionId}
             includeDwellStops
             route={routeInformation}
+            stopLevelNotices
             timepointsOnly={timepointsOnly}
           />
         </TimetableContainer>
