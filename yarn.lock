@@ -2832,10 +2832,10 @@
     flat "^5.0.2"
     maplibre-gl "^5.6.1"
 
-"@opentripplanner/timetable@3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@opentripplanner/timetable/-/timetable-3.0.0.tgz#1cd9285b744f45b7d2a26cf304bbee442e138c5f"
-  integrity sha512-LpDQrS4oKDC6fLgmtrtPxdsEzVlZ6+7xmcmNVZmelwFC8Whc4UJ6r/6/3bAiTdqtPzcm3rtQVmg+lIGORDQG3g==
+"@opentripplanner/timetable@3.1.0":
+  version "3.1.0"
+  resolved "https://registry.yarnpkg.com/@opentripplanner/timetable/-/timetable-3.1.0.tgz#bfb41de6a48be3526d9dec2cbfcd037243ed7c66"
+  integrity sha512-1h35tv95C5n5jQWNLpbas/KALLZvBQtF+hwj3eVn0pqWG+6HcrAaNEGZES9ly4Y4oKfvkxIZTr4sXxxhKJIwUQ==
   dependencies:
     "@opentripplanner/building-blocks" "^3.2.0"
     toposort "^2.0.2"
