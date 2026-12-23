@@ -24,7 +24,7 @@ function removePatternsWithBrokenGeometry(patterns: Record<string, Pattern>) {
       delete patternsWithNonTrivialGeometry[k]
     }
   })
-  return patternsWithNonTrivialGeometry
+  return patternsWithNonTrivialGeometry || {}
 }
 
 /**
@@ -48,9 +48,16 @@ const getRouteData = (state: any) => {
           [patternId]: patternsWithNonTrivialGeometry[patternId]
         }
       : {}
-    : patternsWithNonTrivialGeometry || {}
+    : patternsWithNonTrivialGeometry
 
-  return { ...otherRouteData, patterns: filteredPatterns }
+  return {
+    ...otherRouteData,
+    filteredPatterns,
+    patterns:
+      Object.keys(patternsWithNonTrivialGeometry).length === 0
+        ? patterns || {}
+        : filteredPatterns
+  }
 }
 
 /** Used to avoid unnecessary rerenderings */
@@ -85,9 +92,17 @@ const mapStateToProps = (state: any) => {
     routeData = getRouteData(state)
   }
 
+  // If all patterns are broken lines, hide them from display by reducing opacity.
+  // Path override props can't be zero, otherwise they'll be overriden by route props in OTP-UI.
+  const path =
+    Object.keys(routeData.filteredPatterns).length === 0
+      ? { opacity: 0.01 }
+      : undefined
+
   return {
     clipToPatternStops:
       state.otp.config.routeViewer?.hideRouteShapesWithinFlexZones,
+    path,
     routeData
   }
 }
