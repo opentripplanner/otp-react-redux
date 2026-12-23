@@ -153,7 +153,7 @@ const RouteBlock = ({
       )}
       <Wrapper className="route-block-wrapper">
         {showModeIcon && (
-          <LegIconWrapper>
+          <LegIconWrapper className="leg-icon-wrapper">
             <LegIcon height={28} leg={leg} />
           </LegIconWrapper>
         )}
