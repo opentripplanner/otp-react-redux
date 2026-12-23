@@ -2,7 +2,7 @@ import {
   DateTimeSelector,
   Styled as TripFormClasses
 } from '@opentripplanner/trip-form'
-import { Input, MenuItemLi } from '@opentripplanner/location-field/lib/styled'
+import { MenuItemLi } from '@opentripplanner/location-field/lib/styled'
 import LocationField from '@opentripplanner/location-field'
 import styled, { css } from 'styled-components'
 

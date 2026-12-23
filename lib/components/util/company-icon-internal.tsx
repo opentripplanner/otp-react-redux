@@ -1,5 +1,5 @@
 // @ts-expect-error icons doesn't have typescript?
-import { getCompanyIcon } from '@opentripplanner/icons/lib/companies'
+import { getCompanyIcon } from '@opentripplanner/icons/esm/companies'
 import React, { ReactElement, Suspense, SVGAttributes } from 'react'
 
 export interface Props extends SVGAttributes<unknown> {

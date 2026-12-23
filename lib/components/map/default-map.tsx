@@ -7,7 +7,7 @@ import {
   GeolocateControl,
   NavigationControl
 } from 'react-map-gl/maplibre'
-import { getCurrentDate } from '@opentripplanner/core-utils/lib/time'
+import { getCurrentDate } from '@opentripplanner/core-utils/esm/time'
 import { injectIntl, IntlShape } from 'react-intl'
 import { Itinerary } from '@opentripplanner/types'
 import {
