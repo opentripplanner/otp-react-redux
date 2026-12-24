@@ -3,7 +3,7 @@ import { ExclamationTriangle } from '@styled-icons/fa-solid/ExclamationTriangle'
 import { FormattedList, FormattedMessage } from 'react-intl'
 import { FormControl } from 'react-bootstrap'
 import { FormikProps } from 'formik'
-import { isTransitLeg } from '@opentripplanner/core-utils/lib/itinerary'
+import coreUtils from '@opentripplanner/core-utils'
 import React, { Component, FormEvent } from 'react'
 import styled from 'styled-components'
 
@@ -13,10 +13,9 @@ import {
   YesNoOptions
 } from '../common/dropdown-options'
 import { FieldSet } from '../styled'
-import { SUCCESS_COLOR_VARIABLES } from '../../util/colors'
-import { IconWithText } from '../../util/styledIcon'
 import { isBlank } from '../../../util/ui'
 import { MonitoredTrip, notificationChannels } from '../types'
+import { SUCCESS_COLOR_VARIABLES } from '../../util/colors'
 
 // Element styles
 const SettingsList = styled.ul`
@@ -78,7 +77,9 @@ class TripNotificationsPane extends Component<Props> {
       values.arrivalVarianceMinutesThreshold,
       values.departureVarianceMinutesThreshold
     )
-    const hasTransit = values.itinerary?.legs?.some(isTransitLeg)
+    const hasTransit = values.itinerary?.legs?.some(
+      coreUtils.itinerary.isTransitLeg
+    )
 
     let notificationSettingsContent
     if (areNotificationsDisabled) {

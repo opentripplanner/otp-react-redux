@@ -1,6 +1,6 @@
-import { getLegRouteName } from '@opentripplanner/core-utils/lib/itinerary'
 import { Leg } from '@opentripplanner/types'
 import { useIntl } from 'react-intl'
+import coreUtils from '@opentripplanner/core-utils'
 import React, { CSSProperties } from 'react'
 import styled from 'styled-components'
 
@@ -40,7 +40,7 @@ const DefaultRouteRenderer = ({
   style
 }: RouteRendererProps): JSX.Element => {
   const intl = useIntl()
-  const routeTitle = getLegRouteName(leg, intl)
+  const routeTitle = coreUtils.itinerary.getLegRouteName(leg, intl)
   return (
     <Block
       className="route-block"
