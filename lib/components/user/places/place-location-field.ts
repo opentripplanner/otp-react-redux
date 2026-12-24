@@ -1,11 +1,4 @@
-import {
-  ClearButton,
-  DropdownButton,
-  Input,
-  MenuItemLi,
-  MenuItemList
-} from '@opentripplanner/location-field/lib/styled'
-import LocationField from '@opentripplanner/location-field'
+import LocationField, { Styled } from '@opentripplanner/location-field'
 import styled from 'styled-components'
 
 import connectLocationField from '../../form/connect-location-field'
@@ -21,12 +14,12 @@ const StyledLocationField = styled(LocationField)<Props>`
   margin-bottom: 0;
   width: 100%;
 
-  ${ClearButton},
-  ${DropdownButton} {
+  ${Styled.ClearButton},
+  ${Styled.DropdownButton} {
     display: none;
   }
 
-  ${Input} {
+  ${Styled.Input} {
     display: table-cell;
     font-size: 100%;
     line-height: 20px;
@@ -37,11 +30,11 @@ const StyledLocationField = styled(LocationField)<Props>`
       color: #676767;
     }
   }
-  ${MenuItemList} {
+  ${Styled.MenuItemList} {
     position: absolute;
     ${(props) => (props.static ? 'width: 100%;' : '')}
   }
-  ${MenuItemLi} {
+  ${Styled.MenuItemLi} {
     overflow: hidden;
     ${(props) =>
       props.static ? 'padding-left: 10px; padding-right: 5px; width: 100%' : ''}

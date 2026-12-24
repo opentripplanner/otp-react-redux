@@ -1,6 +1,6 @@
 import { FormattedTime } from 'react-intl'
-import { isFlex, isTransitLeg } from '@opentripplanner/core-utils/lib/itinerary'
 import { Leg } from '@opentripplanner/types'
+import coreUtils from '@opentripplanner/core-utils'
 import React, { ReactElement } from 'react'
 import styled from 'styled-components'
 
@@ -8,6 +8,8 @@ import RealtimeStatusLabel, {
   DelayText,
   MainContent
 } from '../../viewers/realtime-status-label'
+
+const { isFlex, isTransitLeg } = coreUtils.itinerary
 
 interface Props {
   isDestination: boolean

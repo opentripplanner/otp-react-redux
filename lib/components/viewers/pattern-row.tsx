@@ -1,6 +1,6 @@
 import { Calendar } from '@styled-icons/fa-regular/Calendar'
 import { FormattedMessage } from 'react-intl'
-import { getMostReadableTextColor } from '@opentripplanner/core-utils/lib/route'
+import coreUtils from '@opentripplanner/core-utils'
 import React, { useContext } from 'react'
 import type { Route, TransitOperator } from '@opentripplanner/types'
 
@@ -60,7 +60,10 @@ const PatternRow = ({
         className="header stop-view"
         style={{
           backgroundColor: routeColor,
-          color: getMostReadableTextColor(routeColor, route?.textColor)
+          color: coreUtils.route.getMostReadableTextColor(
+            routeColor,
+            route?.textColor
+          )
         }}
       >
         {/* route name */}

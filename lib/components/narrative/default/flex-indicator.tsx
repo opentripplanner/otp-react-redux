@@ -1,4 +1,5 @@
-import { barberPole } from '@opentripplanner/itinerary-body/lib/otp-react-redux/line-column-content'
+// @ts-expect-error Export should be in a sub-mpdule.
+import { barberPole } from '@opentripplanner/itinerary-body/esm/otp-react-redux/line-column-content'
 import { CompressArrowsAlt } from '@styled-icons/fa-solid/CompressArrowsAlt'
 import { FormattedMessage } from 'react-intl'
 import { HandPaper } from '@styled-icons/fa-regular/HandPaper'

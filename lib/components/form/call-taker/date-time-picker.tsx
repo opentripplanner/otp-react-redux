@@ -1,6 +1,5 @@
 import { connect } from 'react-redux'
 import { format, OptionsWithTZ, toDate } from 'date-fns-tz'
-import { getCurrentTime } from '@opentripplanner/core-utils/lib/time'
 import { IntlShape, useIntl } from 'react-intl'
 import { isMatch, parse } from 'date-fns'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
@@ -21,8 +20,12 @@ import {
 } from '../date-time-modal'
 import { updateItineraryFilter } from '../../../actions/narrative'
 
-const { getCurrentDate, OTP_API_DATE_FORMAT, OTP_API_TIME_FORMAT } =
-  coreUtils.time
+const {
+  getCurrentDate,
+  getCurrentTime,
+  OTP_API_DATE_FORMAT,
+  OTP_API_TIME_FORMAT
+} = coreUtils.time
 
 function getDepartureOptions(intl: IntlShape) {
   return [

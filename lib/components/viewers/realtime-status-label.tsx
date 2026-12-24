@@ -2,7 +2,7 @@
 // Typescript TODO: Waiting on viewer.js being typed
 import { connect } from 'react-redux'
 import { FormattedMessage, FormattedTime } from 'react-intl'
-import { InvisibleAdditionalDetails } from '@opentripplanner/itinerary-body/lib/styled'
+import { Styled } from '@opentripplanner/itinerary-body'
 import React from 'react'
 import styled from 'styled-components'
 
@@ -148,7 +148,7 @@ const RealtimeStatusLabel = ({
           />
         )}
         {isEarlyOrLate && !isFlex && (
-          <InvisibleAdditionalDetails>
+          <Styled.InvisibleAdditionalDetails>
             <FormattedMessage
               id="components.MetroUI.originallyScheduledTime"
               values={{
@@ -157,7 +157,7 @@ const RealtimeStatusLabel = ({
                 )
               }}
             />
-          </InvisibleAdditionalDetails>
+          </Styled.InvisibleAdditionalDetails>
         )}
       </MainContent>
     </Container>

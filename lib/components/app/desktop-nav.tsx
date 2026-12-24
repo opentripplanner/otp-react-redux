@@ -1,7 +1,7 @@
 import { connect } from 'react-redux'
-import { isMobile } from '@opentripplanner/core-utils/lib/ui'
 import { Nav, Navbar } from 'react-bootstrap'
 import { useIntl } from 'react-intl'
+import coreUtils from '@opentripplanner/core-utils'
 import React, { lazy } from 'react'
 import styled from 'styled-components'
 
@@ -129,7 +129,7 @@ const DesktopNav = ({
           <Navbar.Brand>
             <AppMenu />
 
-            {!isMobile() && (
+            {!coreUtils.ui.isMobile() && (
               <>
                 {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
                 {/* @ts-ignore The dynamic tag is causing some trouble */}

@@ -1,7 +1,7 @@
 import { connect } from 'react-redux'
 import { Leg } from '@opentripplanner/types'
+import { OtpReactRedux as OtpRR } from '@opentripplanner/itinerary-body'
 import React, { Component } from 'react'
-import TransitLegSubheader from '@opentripplanner/itinerary-body/lib/otp-react-redux/transit-leg-subheader'
 
 import { setMainPanelContent, setViewedStop } from '../../../actions/ui'
 import { SetViewedStopHandler } from '../../util/types'
@@ -21,7 +21,7 @@ class ConnectedTransitLegSubheader extends Component<Props> {
 
   render() {
     const { leg } = this.props
-    return <TransitLegSubheader leg={leg} onStopClick={this.onClick} />
+    return <OtpRR.TransitLegSubheader leg={leg} onStopClick={this.onClick} />
   }
 }
 

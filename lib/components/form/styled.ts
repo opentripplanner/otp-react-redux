@@ -2,8 +2,9 @@ import {
   DateTimeSelector,
   Styled as TripFormClasses
 } from '@opentripplanner/trip-form'
-import { Input, MenuItemLi } from '@opentripplanner/location-field/lib/styled'
-import LocationField from '@opentripplanner/location-field'
+import LocationField, {
+  Styled as LocationFieldClasses
+} from '@opentripplanner/location-field'
 import styled, { css } from 'styled-components'
 
 import { blue, grey } from '../util/colors'
@@ -71,7 +72,7 @@ export const StyledLocationField = styled(LocationField)`
     padding: 6px 12px;
   }
 
-  ${MenuItemLi} {
+  ${LocationFieldClasses.MenuItemLi} {
     &:hover {
       color: inherit;
     }

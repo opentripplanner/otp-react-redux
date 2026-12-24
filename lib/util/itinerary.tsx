@@ -5,7 +5,6 @@ import {
   Leg,
   Place
 } from '@opentripplanner/types'
-import { isTransitLeg } from '@opentripplanner/core-utils/lib/itinerary'
 import { utcToZonedTime } from 'date-fns-tz'
 import coreUtils from '@opentripplanner/core-utils'
 import hash from 'object-hash'
@@ -345,7 +344,7 @@ export function getTotalFare(
     ) {
       hasBikeshare = true
     }
-    if (isTransitLeg(leg) && transitFare == null) {
+    if (coreUtils.itinerary.isTransitLeg(leg) && transitFare == null) {
       transitFareNotProvided = true
     }
   })
