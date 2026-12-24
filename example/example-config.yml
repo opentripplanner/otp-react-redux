@@ -238,6 +238,19 @@ geocoder:
 #   # required geocoder type.
 #   type: ARCGIS
 
+# example config for a Photon geocoder (https://github.com/komoot/photon). No API key is needed.
+# For production, run your own Photon or a server that answers in the same format, such as
+# GridPin (https://gridpin.dev/geocoding-server), which knows the addresses of one country but no stops.
+# geocoder:
+#   # Autocomplete does not send the boundary if there is a focusPoint.
+#   focusPoint:
+#     lat: 45.5223452
+#     lon: -122.6821804
+#   # required geocoder type.
+#   type: PHOTON
+#   # Without a baseUrl, the public server at https://photon.komoot.io is used.
+#   baseUrl: https://photon.example.com
+
 # Use this mode config for the enhanced Transit+ config
 modes:
   ### Optional number of itineraries to return by default - Defaults to 3.
