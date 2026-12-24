@@ -2,7 +2,7 @@
 import { createAction } from 'redux-actions'
 import { Dispatch } from 'redux'
 import { IntlShape } from 'react-intl'
-import { isMobile } from '@opentripplanner/core-utils/lib/ui'
+import coreUtils from '@opentripplanner/core-utils'
 
 import { setLocationToCurrent } from './map'
 
@@ -51,7 +51,7 @@ export function getCurrentPosition(
           // On desktop, after user clicks "Use location" from the location fields,
           // show an alert and explain if location is blocked.
           // TODO: Consider moving the handling of unavailable location to the location-field component.
-          if (!isMobile() && error.code === 1) {
+          if (!coreUtils.ui.isMobile() && error.code === 1) {
             window.alert(
               intl.formatMessage({
                 id: 'actions.location.deniedAccessAlert'

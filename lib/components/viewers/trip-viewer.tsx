@@ -3,7 +3,6 @@ import { Bicycle } from '@styled-icons/fa-solid/Bicycle'
 import { Label as BsLabel } from 'react-bootstrap'
 import { connect } from 'react-redux'
 import { FormattedMessage, injectIntl, IntlShape } from 'react-intl'
-import { isMobile } from '@opentripplanner/core-utils/lib/ui'
 import { Leg, Route, TransitOperator } from '@opentripplanner/types'
 import { Wheelchair } from '@styled-icons/fa-solid/Wheelchair'
 import coreUtils from '@opentripplanner/core-utils'
@@ -216,7 +215,7 @@ class TripViewer extends Component<Props> {
             <div>
               <div
                 style={
-                  isMobile()
+                  coreUtils.ui.isMobile()
                     ? { marginTop: '-0.5em', padding: '3px' }
                     : { marginTop: '1em' }
                 }
