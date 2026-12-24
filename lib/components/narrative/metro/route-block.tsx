@@ -1,6 +1,6 @@
+import { Defaults } from '@opentripplanner/itinerary-body'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { Leg } from '@opentripplanner/types'
-import { RouteLongName } from '@opentripplanner/itinerary-body/lib/defaults'
 import React, { useContext } from 'react'
 import styled from 'styled-components'
 
@@ -172,7 +172,10 @@ const RouteBlock = ({
         )}
         {!hideLongName && (
           <MultiRouteLongName>
-            <RouteLongName className="route-block-route-long-name" leg={leg} />
+            <Defaults.RouteLongName
+              className="route-block-route-long-name"
+              leg={leg}
+            />
             {Object.entries(leg?.alternateRoutes || {})?.length > 0 && (
               <em style={{ marginRight: 10 }}>
                 <FormattedMessage id="components.MetroUI.orAlternatives" />

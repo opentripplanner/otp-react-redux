@@ -12,9 +12,9 @@ import {
   IntlShape,
   WrappedComponentProps
 } from 'react-intl'
-import { InvisibleAdditionalDetails } from '@opentripplanner/itinerary-body/lib/styled'
 import { Location } from '@opentripplanner/types'
 import { LocationSelectedEvent } from '@opentripplanner/location-field/lib/types'
+import { Styled } from '@opentripplanner/itinerary-body'
 import coreUtils from '@opentripplanner/core-utils'
 import getGeocoder from '@opentripplanner/geocoder'
 import React, { Component, Fragment } from 'react'
@@ -219,14 +219,14 @@ class PlaceEditor extends Component<Props> {
                   <FormattedValidationError type={errors.name} />
                 )}
                 {/* Invisible alert for AT to how many characters are over the limit. */}
-                <InvisibleAdditionalDetails>
+                <Styled.InvisibleAdditionalDetails>
                   {charactersOverLimit > 0 && (
                     <FormattedMessage
                       id="components.FavoritePlaceScreen.charactersOverLimit"
                       values={{ chars: charactersOverLimit }}
                     />
                   )}
-                </InvisibleAdditionalDetails>
+                </Styled.InvisibleAdditionalDetails>
               </HelpBlock>
             </StyledFormGroup>
             <FormGroup>
